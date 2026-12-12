@@ -1,0 +1,85 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMRunPasses(
+  M: LLVMModuleRef,
+  Passes: [*]const char,
+  TM: LLVMTargetMachineRef,
+  Options: LLVMPassBuilderOptionsRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMRunPassesOnFunction(
+  F: LLVMValueRef,
+  Passes: [*]const char,
+  TM: LLVMTargetMachineRef,
+  Options: LLVMPassBuilderOptionsRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMCreatePassBuilderOptions() LLVMPassBuilderOptionsRef;
+
+pub extern fn LLVMPassBuilderOptionsSetVerifyEach(
+  Options: LLVMPassBuilderOptionsRef,
+  VerifyEach: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetDebugLogging(
+  Options: LLVMPassBuilderOptionsRef,
+  DebugLogging: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetAAPipeline(
+  Options: LLVMPassBuilderOptionsRef,
+  AAPipeline: [*]const char,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetLoopInterleaving(
+  Options: LLVMPassBuilderOptionsRef,
+  LoopInterleaving: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetLoopVectorization(
+  Options: LLVMPassBuilderOptionsRef,
+  LoopVectorization: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetSLPVectorization(
+  Options: LLVMPassBuilderOptionsRef,
+  SLPVectorization: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetLoopUnrolling(
+  Options: LLVMPassBuilderOptionsRef,
+  LoopUnrolling: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetForgetAllSCEVInLoopUnroll(
+  Options: LLVMPassBuilderOptionsRef,
+  ForgetAllSCEVInLoopUnroll: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetLicmMssaOptCap(
+  Options: LLVMPassBuilderOptionsRef,
+  LicmMssaOptCap: c_uint,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetLicmMssaNoAccForPromotionCap(
+  Options: LLVMPassBuilderOptionsRef,
+  LicmMssaNoAccForPromotionCap: c_uint,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetCallGraphProfile(
+  Options: LLVMPassBuilderOptionsRef,
+  CallGraphProfile: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetMergeFunctions(
+  Options: LLVMPassBuilderOptionsRef,
+  MergeFunctions: LLVMBool,
+) void;
+
+pub extern fn LLVMPassBuilderOptionsSetInlinerThreshold(
+  Options: LLVMPassBuilderOptionsRef,
+  Threshold: c_int,
+) void;
+
+pub extern fn LLVMDisposePassBuilderOptions(Options: LLVMPassBuilderOptionsRef) void;

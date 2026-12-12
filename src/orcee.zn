@@ -1,0 +1,32 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMOrcCreateObjectLinkingLayerWithInProcessMemoryManager(
+  Result: *LLVMOrcObjectLayerRef,
+  ES: LLVMOrcExecutionSessionRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManager(
+  ES: LLVMOrcExecutionSessionRef,
+) LLVMOrcObjectLayerRef;
+
+pub extern fn LLVMOrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManagerReserveAlloc(
+  ES: LLVMOrcExecutionSessionRef,
+  ReserveAlloc: LLVMBool,
+) LLVMOrcObjectLayerRef;
+
+pub extern fn LLVMOrcCreateRTDyldObjectLinkingLayerWithMCJITMemoryManagerLikeCallbacks(
+  ES: LLVMOrcExecutionSessionRef,
+  CreateContextCtx: *void,
+  CreateContext: LLVMMemoryManagerCreateContextCallback,
+  NotifyTerminating: LLVMMemoryManagerNotifyTerminatingCallback,
+  AllocateCodeSection: LLVMMemoryManagerAllocateCodeSectionCallback,
+  AllocateDataSection: LLVMMemoryManagerAllocateDataSectionCallback,
+  FinalizeMemory: LLVMMemoryManagerFinalizeMemoryCallback,
+  Destroy: LLVMMemoryManagerDestroyCallback,
+) LLVMOrcObjectLayerRef;
+
+pub extern fn LLVMOrcRTDyldObjectLinkingLayerRegisterJITEventListener(
+  RTDyldObjLinkingLayer: LLVMOrcObjectLayerRef,
+  Listener: LLVMJITEventListenerRef,
+) void;

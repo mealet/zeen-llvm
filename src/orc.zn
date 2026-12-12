@@ -1,0 +1,307 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMOrcExecutionSessionSetErrorReporter(
+  ES: LLVMOrcExecutionSessionRef,
+  ReportError: LLVMOrcErrorReporterFunction,
+  Ctx: *void,
+) void;
+
+pub extern fn LLVMOrcExecutionSessionGetSymbolStringPool(
+  ES: LLVMOrcExecutionSessionRef,
+) LLVMOrcSymbolStringPoolRef;
+
+pub extern fn LLVMOrcSymbolStringPoolClearDeadEntries(SSP: LLVMOrcSymbolStringPoolRef) void;
+
+pub extern fn LLVMOrcExecutionSessionIntern(
+  ES: LLVMOrcExecutionSessionRef,
+  Name: [*]const char,
+) LLVMOrcSymbolStringPoolEntryRef;
+
+pub extern fn LLVMOrcExecutionSessionLookup(
+  ES: LLVMOrcExecutionSessionRef,
+  K: LLVMOrcLookupKind,
+  SearchOrder: LLVMOrcCJITDylibSearchOrder,
+  SearchOrderSize: c_int,
+  Symbols: LLVMOrcCLookupSet,
+  SymbolsSize: c_int,
+  HandleResult: LLVMOrcExecutionSessionLookupHandleResultFunction,
+  Ctx: *void,
+) void;
+
+pub extern fn LLVMOrcRetainSymbolStringPoolEntry(S: LLVMOrcSymbolStringPoolEntryRef) void;
+
+pub extern fn LLVMOrcReleaseSymbolStringPoolEntry(S: LLVMOrcSymbolStringPoolEntryRef) void;
+
+pub extern fn LLVMOrcSymbolStringPoolEntryStr(S: LLVMOrcSymbolStringPoolEntryRef) [*]const char;
+
+pub extern fn LLVMOrcReleaseResourceTracker(RT: LLVMOrcResourceTrackerRef) void;
+
+pub extern fn LLVMOrcResourceTrackerTransferTo(
+  SrcRT: LLVMOrcResourceTrackerRef,
+  DstRT: LLVMOrcResourceTrackerRef,
+) void;
+
+pub extern fn LLVMOrcResourceTrackerRemove(RT: LLVMOrcResourceTrackerRef) LLVMErrorRef;
+
+pub extern fn LLVMOrcDisposeDefinitionGenerator(DG: LLVMOrcDefinitionGeneratorRef) void;
+
+pub extern fn LLVMOrcDisposeMaterializationUnit(MU: LLVMOrcMaterializationUnitRef) void;
+
+pub extern fn LLVMOrcCreateCustomMaterializationUnit(
+  Name: [*]const char,
+  Ctx: *void,
+  Syms: LLVMOrcCSymbolFlagsMapPairs,
+  NumSyms: c_int,
+  InitSym: LLVMOrcSymbolStringPoolEntryRef,
+  Materialize: LLVMOrcMaterializationUnitMaterializeFunction,
+  Discard: LLVMOrcMaterializationUnitDiscardFunction,
+  Destroy: LLVMOrcMaterializationUnitDestroyFunction,
+) LLVMOrcMaterializationUnitRef;
+
+pub extern fn LLVMOrcAbsoluteSymbols(
+  Syms: LLVMOrcCSymbolMapPairs,
+  NumPairs: c_int,
+) LLVMOrcMaterializationUnitRef;
+
+pub extern fn LLVMOrcLazyReexports(
+  LCTM: LLVMOrcLazyCallThroughManagerRef,
+  ISM: LLVMOrcIndirectStubsManagerRef,
+  SourceRef: LLVMOrcJITDylibRef,
+  CallableAliases: LLVMOrcCSymbolAliasMapPairs,
+  NumPairs: c_int,
+) LLVMOrcMaterializationUnitRef;
+
+pub extern fn LLVMOrcDisposeMaterializationResponsibility(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+) void;
+
+pub extern fn LLVMOrcMaterializationResponsibilityGetTargetDylib(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+) LLVMOrcJITDylibRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityGetExecutionSession(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+) LLVMOrcExecutionSessionRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityGetSymbols(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  NumPairs: *c_int,
+) LLVMOrcCSymbolFlagsMapPairs;
+
+pub extern fn LLVMOrcDisposeCSymbolFlagsMap(Pairs: LLVMOrcCSymbolFlagsMapPairs) void;
+
+pub extern fn LLVMOrcMaterializationResponsibilityGetInitializerSymbol(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+) LLVMOrcSymbolStringPoolEntryRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityGetRequestedSymbols(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  NumSymbols: *c_int,
+) *LLVMOrcSymbolStringPoolEntryRef;
+
+pub extern fn LLVMOrcDisposeSymbols(Symbols: *LLVMOrcSymbolStringPoolEntryRef) void;
+
+pub extern fn LLVMOrcMaterializationResponsibilityNotifyResolved(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  Symbols: LLVMOrcCSymbolMapPairs,
+  NumPairs: c_int,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityNotifyEmitted(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  SymbolDepGroups: *LLVMOrcCSymbolDependenceGroup,
+  NumSymbolDepGroups: c_int,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityDefineMaterializing(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  Pairs: LLVMOrcCSymbolFlagsMapPairs,
+  NumPairs: c_int,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityFailMaterialization(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+) void;
+
+pub extern fn LLVMOrcMaterializationResponsibilityReplace(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  MU: LLVMOrcMaterializationUnitRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcMaterializationResponsibilityDelegate(
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  Symbols: *LLVMOrcSymbolStringPoolEntryRef,
+  NumSymbols: c_int,
+  Result: *LLVMOrcMaterializationResponsibilityRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcExecutionSessionCreateBareJITDylib(
+  ES: LLVMOrcExecutionSessionRef,
+  Name: [*]const char,
+) LLVMOrcJITDylibRef;
+
+pub extern fn LLVMOrcExecutionSessionCreateJITDylib(
+  ES: LLVMOrcExecutionSessionRef,
+  Result: *LLVMOrcJITDylibRef,
+  Name: [*]const char,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcExecutionSessionGetJITDylibByName(
+  ES: LLVMOrcExecutionSessionRef,
+  Name: [*]const char,
+) LLVMOrcJITDylibRef;
+
+pub extern fn LLVMOrcJITDylibCreateResourceTracker(
+  JD: LLVMOrcJITDylibRef,
+) LLVMOrcResourceTrackerRef;
+
+pub extern fn LLVMOrcJITDylibGetDefaultResourceTracker(
+  JD: LLVMOrcJITDylibRef,
+) LLVMOrcResourceTrackerRef;
+
+pub extern fn LLVMOrcJITDylibDefine(
+  JD: LLVMOrcJITDylibRef,
+  MU: LLVMOrcMaterializationUnitRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcJITDylibClear(JD: LLVMOrcJITDylibRef) LLVMErrorRef;
+
+pub extern fn LLVMOrcJITDylibAddGenerator(
+  JD: LLVMOrcJITDylibRef,
+  DG: LLVMOrcDefinitionGeneratorRef,
+) void;
+
+pub extern fn LLVMOrcCreateCustomCAPIDefinitionGenerator(
+  F: LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction,
+  Ctx: *void,
+  Dispose: LLVMOrcDisposeCAPIDefinitionGeneratorFunction,
+) LLVMOrcDefinitionGeneratorRef;
+
+pub extern fn LLVMOrcLookupStateContinueLookup(S: LLVMOrcLookupStateRef, Err: LLVMErrorRef) void;
+
+pub extern fn LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(
+  Result: *LLVMOrcDefinitionGeneratorRef,
+  GlobalPrefx: c_char,
+  Filter: LLVMOrcSymbolPredicate,
+  FilterCtx: *void,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(
+  Result: *LLVMOrcDefinitionGeneratorRef,
+  FileName: [*]const char,
+  GlobalPrefix: c_char,
+  Filter: LLVMOrcSymbolPredicate,
+  FilterCtx: *void,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcCreateStaticLibrarySearchGeneratorForPath(
+  Result: *LLVMOrcDefinitionGeneratorRef,
+  ObjLayer: LLVMOrcObjectLayerRef,
+  FileName: [*]const char,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcCreateNewThreadSafeContext() LLVMOrcThreadSafeContextRef;
+
+pub extern fn LLVMOrcCreateNewThreadSafeContextFromLLVMContext(
+  Ctx: LLVMContextRef,
+) LLVMOrcThreadSafeContextRef;
+
+pub extern fn LLVMOrcDisposeThreadSafeContext(TSCtx: LLVMOrcThreadSafeContextRef) void;
+
+pub extern fn LLVMOrcCreateNewThreadSafeModule(
+  M: LLVMModuleRef,
+  TSCtx: LLVMOrcThreadSafeContextRef,
+) LLVMOrcThreadSafeModuleRef;
+
+pub extern fn LLVMOrcDisposeThreadSafeModule(TSM: LLVMOrcThreadSafeModuleRef) void;
+
+pub extern fn LLVMOrcThreadSafeModuleWithModuleDo(
+  TSM: LLVMOrcThreadSafeModuleRef,
+  F: LLVMOrcGenericIRModuleOperationFunction,
+  Ctx: *void,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcJITTargetMachineBuilderDetectHost(
+  Result: *LLVMOrcJITTargetMachineBuilderRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcJITTargetMachineBuilderCreateFromTargetMachine(
+  TM: LLVMTargetMachineRef,
+) LLVMOrcJITTargetMachineBuilderRef;
+
+pub extern fn LLVMOrcDisposeJITTargetMachineBuilder(JTMB: LLVMOrcJITTargetMachineBuilderRef) void;
+
+pub extern fn LLVMOrcJITTargetMachineBuilderGetTargetTriple(
+  JTMB: LLVMOrcJITTargetMachineBuilderRef,
+) [*]char;
+
+pub extern fn LLVMOrcJITTargetMachineBuilderSetTargetTriple(
+  JTMB: LLVMOrcJITTargetMachineBuilderRef,
+  TargetTriple: [*]const char,
+) void;
+
+pub extern fn LLVMOrcObjectLayerAddObjectFile(
+  ObjLayer: LLVMOrcObjectLayerRef,
+  JD: LLVMOrcJITDylibRef,
+  ObjBuffer: LLVMMemoryBufferRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcObjectLayerAddObjectFileWithRT(
+  ObjLayer: LLVMOrcObjectLayerRef,
+  RT: LLVMOrcResourceTrackerRef,
+  ObjBuffer: LLVMMemoryBufferRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcObjectLayerEmit(
+  ObjLayer: LLVMOrcObjectLayerRef,
+  R: LLVMOrcMaterializationResponsibilityRef,
+  ObjBuffer: LLVMMemoryBufferRef,
+) void;
+
+pub extern fn LLVMOrcDisposeObjectLayer(ObjLayer: LLVMOrcObjectLayerRef) void;
+
+pub extern fn LLVMOrcIRTransformLayerEmit(
+  IRTransformLayer: LLVMOrcIRTransformLayerRef,
+  MR: LLVMOrcMaterializationResponsibilityRef,
+  TSM: LLVMOrcThreadSafeModuleRef,
+) void;
+
+pub extern fn LLVMOrcIRTransformLayerSetTransform(
+  IRTransformLayer: LLVMOrcIRTransformLayerRef,
+  TransformFunction: LLVMOrcIRTransformLayerTransformFunction,
+  Ctx: *void,
+) void;
+
+pub extern fn LLVMOrcObjectTransformLayerSetTransform(
+  ObjTransformLayer: LLVMOrcObjectTransformLayerRef,
+  TransformFunction: LLVMOrcObjectTransformLayerTransformFunction,
+  Ctx: *void,
+) void;
+
+pub extern fn LLVMOrcCreateLocalIndirectStubsManager(
+  TargetTriple: [*]const char,
+) LLVMOrcIndirectStubsManagerRef;
+
+pub extern fn LLVMOrcDisposeIndirectStubsManager(ISM: LLVMOrcIndirectStubsManagerRef) void;
+
+pub extern fn LLVMOrcCreateLocalLazyCallThroughManager(
+  TargetTriple: [*]const char,
+  ES: LLVMOrcExecutionSessionRef,
+  ErrorHandlerAddr: LLVMOrcJITTargetAddress,
+  LCTM: *LLVMOrcLazyCallThroughManagerRef,
+) LLVMErrorRef;
+
+pub extern fn LLVMOrcDisposeLazyCallThroughManager(LCTM: LLVMOrcLazyCallThroughManagerRef) void;
+
+pub extern fn LLVMOrcCreateDumpObjects(
+  DumpDir: [*]const char,
+  IdentifierOverride: [*]const char,
+) LLVMOrcDumpObjectsRef;
+
+pub extern fn LLVMOrcDisposeDumpObjects(DumpObjects: LLVMOrcDumpObjectsRef) void;
+
+pub extern fn LLVMOrcDumpObjects_CallOperator(
+  DumpObjects: LLVMOrcDumpObjectsRef,
+  ObjBuffer: *LLVMMemoryBufferRef,
+) LLVMErrorRef;
