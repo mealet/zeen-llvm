@@ -1,2 +1,3 @@
 pub use llvm.core;
+pub use llvm.target;
 pub use llvm.types;

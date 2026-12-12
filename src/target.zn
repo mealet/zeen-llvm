@@ -1,0 +1,99 @@
+use std.c.types;
+use llvm.types;
+
+pub extern fn LLVMGetFirstTarget() LLVMTargetRef;
+pub extern fn LLVMGetNextTarget(T: LLVMTargetRef) LLVMTargetRef;
+pub extern fn LLVMGetTargetFromName(Name: [*]const char) LLVMTargetRef;
+pub extern fn LLVMGetTargetFromTriple(Triple: [*]const char, T: *LLVMTargetRef, ErrorMessage: *[*]char) LLVMBool;
+pub extern fn LLVMTargetHasJIT(T: LLVMTargetRef) LLVMBool;
+pub extern fn LLVMTargetHasTargetMachine(T: LLVMTargetRef) LLVMBool;
+
+pub extern fn LLVMCreateTargetMachine(T: LLVMTargetRef, Triple: [*]const char, CPU: [*]const char, Features: [*]const char, Level: LLVMCodeGenOptLevel, Reloc: LLVMRelocMode, CodeModel: LLVMCodeModel) LLVMTargetMachineRef;
+pub extern fn LLVMDisposeTargetMachine(T: LLVMTargetMachineRef) void;
+pub extern fn LLVMGetTargetMachineTarget(T: LLVMTargetMachineRef) LLVMTargetRef;
+pub extern fn LLVMGetTargetMachineTriple(T: LLVMTargetMachineRef) [*]char;
+pub extern fn LLVMGetTargetMachineCPU(T: LLVMTargetMachineRef) [*]char;
+pub extern fn LLVMGetTargetMachineFeatureString(T: LLVMTargetMachineRef) [*]char;
+pub extern fn LLVMTargetMachineEmitToFile(T: LLVMTargetMachineRef, M: LLVMModuleRef, Filename: [*]const char, codegen: LLVMCodeGenFileType, ErrorMessage: *[*]char) LLVMBool;
+
+pub extern fn LLVMCreateTargetDataLayout(T: LLVMTargetMachineRef) LLVMTargetDataRef;
+pub extern fn LLVMDisposeTargetData(TD: LLVMTargetDataRef) void;
+pub extern fn LLVMCopyStringRepOfTargetData(TD: LLVMTargetDataRef) [*]char;
+pub extern fn LLVMSetDataLayout(M: LLVMModuleRef, DataLayoutStr: [*]const char) void;
+pub extern fn LLVMSetTarget(M: LLVMModuleRef, Triple: [*]const char) void;
+
+pub extern fn LLVMGetDefaultTargetTriple() [*]char;
+pub extern fn LLVMNormalizeTargetTriple(triple: [*]const char) [*]char;
+pub extern fn LLVMGetHostCPUName() [*]char;
+pub extern fn LLVMGetHostCPUFeatures() [*]char;
+
+@arch[x86_64|i686] {
+  pub extern fn LLVMInitializeX86TargetInfo() void;
+  pub extern fn LLVMInitializeX86Target() void;
+  pub extern fn LLVMInitializeX86TargetMC() void;
+  pub extern fn LLVMInitializeX86AsmPrinter() void;
+  pub extern fn LLVMInitializeX86AsmParser() void;
+}
+
+@arch[aarch64] {
+  pub extern fn LLVMInitializeAArch64TargetInfo() void;
+  pub extern fn LLVMInitializeAArch64Target() void;
+  pub extern fn LLVMInitializeAArch64TargetMC() void;
+  pub extern fn LLVMInitializeAArch64AsmPrinter() void;
+  pub extern fn LLVMInitializeAArch64AsmParser() void;
+}
+
+@arch[arm] {
+  pub extern fn LLVMInitializeARMTargetInfo() void;
+  pub extern fn LLVMInitializeARMTarget() void;
+  pub extern fn LLVMInitializeARMTargetMC() void;
+  pub extern fn LLVMInitializeARMAsmPrinter() void;
+  pub extern fn LLVMInitializeARMAsmParser() void;
+}
+
+@arch[wasm32|wasm64] {
+  pub extern fn LLVMInitializeWebAssemblyTargetInfo() void;
+  pub extern fn LLVMInitializeWebAssemblyTarget() void;
+  pub extern fn LLVMInitializeWebAssemblyTargetMC() void;
+  pub extern fn LLVMInitializeWebAssemblyAsmPrinter() void;
+  pub extern fn LLVMInitializeWebAssemblyAsmParser() void;
+}
+
+pub extern fn LLVMInitializeNative() {
+  @arch[x86_64|i686] {
+    LLVMInitializeX86TargetInfo();
+    LLVMInitializeX86Target();
+    LLVMInitializeX86TargetMC();
+    LLVMInitializeX86AsmPrinter();
+    LLVMInitializeX86AsmParser();
+  }
+
+  @arch[aarch64] {
+    LLVMInitializeAArch64TargetInfo();
+    LLVMInitializeAArch64Target();
+    LLVMInitializeAArch64TargetMC();
+    LLVMInitializeAArch64AsmPrinter();
+    LLVMInitializeAArch64AsmParser();
+  }
+
+  @arch[arm] {
+    LLVMInitializeARMTargetInfo();
+    LLVMInitializeARMTarget();
+    LLVMInitializeARMTargetMC();
+    LLVMInitializeARMAsmPrinter();
+    LLVMInitializeARMAsmParser();
+  }
+
+  @arch[wasm32|wasm64] {
+    LLVMInitializeWebAssemblyTargetInfo();
+    LLVMInitializeWebAssemblyTarget();
+    LLVMInitializeWebAssemblyTargetMC();
+    LLVMInitializeWebAssemblyAsmPrinter();
+    LLVMInitializeWebAssemblyAsmParser();
+  }
+}
+
+pub fn initialize_x86_plain() {
+  LLVMInitializeX86TargetInfo();
+  LLVMInitializeX86Target();
+}
