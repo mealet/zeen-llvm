@@ -38,5 +38,5 @@ pub extern fn LLVMDisasmInstruction(
   BytesSize: u64,
   PC: u64,
   OutString: [*]char,
-  OutStringSize: c_int,
-) c_int;
+  OutStringSize: usize,
+) usize;

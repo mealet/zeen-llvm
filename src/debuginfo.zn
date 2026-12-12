@@ -25,62 +25,62 @@ pub extern fn LLVMDIBuilderCreateCompileUnit(
   Lang: LLVMDWARFSourceLanguage,
   FileRef: LLVMMetadataRef,
   Producer: [*]const char,
-  ProducerLen: c_int,
+  ProducerLen: usize,
   isOptimized: LLVMBool,
   Flags: [*]const char,
-  FlagsLen: c_int,
+  FlagsLen: usize,
   RuntimeVer: c_uint,
   SplitName: [*]const char,
-  SplitNameLen: c_int,
+  SplitNameLen: usize,
   Kind: LLVMDWARFEmissionKind,
   DWOId: c_uint,
   SplitDebugInlining: LLVMBool,
   DebugInfoForProfiling: LLVMBool,
   SysRoot: [*]const char,
-  SysRootLen: c_int,
+  SysRootLen: usize,
   SDK: [*]const char,
-  SDKLen: c_int,
+  SDKLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateFile(
   Builder: LLVMDIBuilderRef,
   Filename: [*]const char,
-  FilenameLen: c_int,
+  FilenameLen: usize,
   Directory: [*]const char,
-  DirectoryLen: c_int,
+  DirectoryLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateFileWithChecksum(
   Builder: LLVMDIBuilderRef,
   Filename: [*]const char,
-  FilenameLen: c_int,
+  FilenameLen: usize,
   Directory: [*]const char,
-  DirectoryLen: c_int,
+  DirectoryLen: usize,
   ChecksumKind: LLVMChecksumKind,
   Checksum: [*]const char,
-  ChecksumLen: c_int,
+  ChecksumLen: usize,
   Source: [*]const char,
-  SourceLen: c_int,
+  SourceLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateModule(
   Builder: LLVMDIBuilderRef,
   ParentScope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   ConfigMacros: [*]const char,
-  ConfigMacrosLen: c_int,
+  ConfigMacrosLen: usize,
   IncludePath: [*]const char,
-  IncludePathLen: c_int,
+  IncludePathLen: usize,
   APINotesFile: [*]const char,
-  APINotesFileLen: c_int,
+  APINotesFileLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateNameSpace(
   Builder: LLVMDIBuilderRef,
   ParentScope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   ExportSymbols: LLVMBool,
 ) LLVMMetadataRef;
 
@@ -88,9 +88,9 @@ pub extern fn LLVMDIBuilderCreateFunction(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   LinkageName: [*]const char,
-  LinkageNameLen: c_int,
+  LinkageNameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   Ty: LLVMMetadataRef,
@@ -151,7 +151,7 @@ pub extern fn LLVMDIBuilderCreateImportedDeclaration(
   File: LLVMMetadataRef,
   Line: c_uint,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Elements: *LLVMMetadataRef,
   NumElements: c_uint,
 ) LLVMMetadataRef;
@@ -183,7 +183,7 @@ pub extern fn LLVMDIFileGetSource(File: LLVMMetadataRef, Len: *c_uint) [*]const 
 pub extern fn LLVMDIBuilderGetOrCreateTypeArray(
   Builder: LLVMDIBuilderRef,
   Data: *LLVMMetadataRef,
-  NumElements: c_int,
+  NumElements: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateSubroutineType(
@@ -200,9 +200,9 @@ pub extern fn LLVMDIBuilderCreateMacro(
   Line: c_uint,
   RecordType: LLVMDWARFMacinfoRecordType,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Value: [*]const char,
-  ValueLen: c_int,
+  ValueLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateTempMacroFile(
@@ -215,7 +215,7 @@ pub extern fn LLVMDIBuilderCreateTempMacroFile(
 pub extern fn LLVMDIBuilderCreateEnumerator(
   Builder: LLVMDIBuilderRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Value: i64,
   IsUnsigned: LLVMBool,
 ) LLVMMetadataRef;
@@ -223,7 +223,7 @@ pub extern fn LLVMDIBuilderCreateEnumerator(
 pub extern fn LLVMDIBuilderCreateEnumeratorOfArbitraryPrecision(
   Builder: LLVMDIBuilderRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   SizeInBits: u64,
   Words: [*]u64,
   IsUnsigned: LLVMBool,
@@ -233,7 +233,7 @@ pub extern fn LLVMDIBuilderCreateEnumerationType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   SizeInBits: u64,
@@ -247,7 +247,7 @@ pub extern fn LLVMDIBuilderCreateUnionType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   SizeInBits: u64,
@@ -257,7 +257,7 @@ pub extern fn LLVMDIBuilderCreateUnionType(
   NumElements: c_uint,
   RunTimeLang: c_uint,
   UniqueId: [*]const char,
-  UniqueIdLen: c_int,
+  UniqueIdLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateArrayType(
@@ -273,7 +273,7 @@ pub extern fn LLVMDIBuilderCreateSetType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   SizeInBits: u64,
@@ -285,7 +285,7 @@ pub extern fn LLVMDIBuilderCreateSubrangeType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   LineNo: c_uint,
   File: LLVMMetadataRef,
   SizeInBits: u64,
@@ -302,7 +302,7 @@ pub extern fn LLVMDIBuilderCreateDynamicArrayType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   LineNo: c_uint,
   File: LLVMMetadataRef,
   Size: u64,
@@ -336,13 +336,13 @@ pub extern fn LLVMDIBuilderCreateVectorType(
 pub extern fn LLVMDIBuilderCreateUnspecifiedType(
   Builder: LLVMDIBuilderRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateBasicType(
   Builder: LLVMDIBuilderRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   SizeInBits: u64,
   Encoding: LLVMDWARFTypeEncoding,
   Flags: LLVMDIFlags,
@@ -355,14 +355,14 @@ pub extern fn LLVMDIBuilderCreatePointerType(
   AlignInBits: u32,
   AddressSpace: c_uint,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateStructType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   SizeInBits: u64,
@@ -374,14 +374,14 @@ pub extern fn LLVMDIBuilderCreateStructType(
   RunTimeLang: c_uint,
   VTableHolder: LLVMMetadataRef,
   UniqueId: [*]const char,
-  UniqueIdLen: c_int,
+  UniqueIdLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateMemberType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   SizeInBits: u64,
@@ -395,7 +395,7 @@ pub extern fn LLVMDIBuilderCreateStaticMemberType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   Type: LLVMMetadataRef,
@@ -416,7 +416,7 @@ pub extern fn LLVMDIBuilderCreateMemberPointerType(
 pub extern fn LLVMDIBuilderCreateObjCIVar(
   Builder: LLVMDIBuilderRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   SizeInBits: u64,
@@ -430,13 +430,13 @@ pub extern fn LLVMDIBuilderCreateObjCIVar(
 pub extern fn LLVMDIBuilderCreateObjCProperty(
   Builder: LLVMDIBuilderRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   GetterName: [*]const char,
-  GetterNameLen: c_int,
+  GetterNameLen: usize,
   SetterName: [*]const char,
-  SetterNameLen: c_int,
+  SetterNameLen: usize,
   PropertyAttributes: c_uint,
   Ty: LLVMMetadataRef,
 ) LLVMMetadataRef;
@@ -465,7 +465,7 @@ pub extern fn LLVMDIBuilderCreateTypedef(
   Builder: LLVMDIBuilderRef,
   Type: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   Scope: LLVMMetadataRef,
@@ -485,7 +485,7 @@ pub extern fn LLVMDIBuilderCreateForwardDecl(
   Builder: LLVMDIBuilderRef,
   Tag: c_uint,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Scope: LLVMMetadataRef,
   File: LLVMMetadataRef,
   Line: c_uint,
@@ -493,14 +493,14 @@ pub extern fn LLVMDIBuilderCreateForwardDecl(
   SizeInBits: u64,
   AlignInBits: u32,
   UniqueIdentifier: [*]const char,
-  UniqueIdentifierLen: c_int,
+  UniqueIdentifierLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateReplaceableCompositeType(
   Builder: LLVMDIBuilderRef,
   Tag: c_uint,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Scope: LLVMMetadataRef,
   File: LLVMMetadataRef,
   Line: c_uint,
@@ -509,14 +509,14 @@ pub extern fn LLVMDIBuilderCreateReplaceableCompositeType(
   AlignInBits: u32,
   Flags: LLVMDIFlags,
   UniqueIdentifier: [*]const char,
-  UniqueIdentifierLen: c_int,
+  UniqueIdentifierLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateBitFieldMemberType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   SizeInBits: u64,
@@ -530,7 +530,7 @@ pub extern fn LLVMDIBuilderCreateClassType(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNumber: c_uint,
   SizeInBits: u64,
@@ -543,7 +543,7 @@ pub extern fn LLVMDIBuilderCreateClassType(
   VTableHolder: LLVMMetadataRef,
   TemplateParamsNode: LLVMMetadataRef,
   UniqueIdentifier: [*]const char,
-  UniqueIdentifierLen: c_int,
+  UniqueIdentifierLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateArtificialType(
@@ -551,7 +551,7 @@ pub extern fn LLVMDIBuilderCreateArtificialType(
   Type: LLVMMetadataRef,
 ) LLVMMetadataRef;
 
-pub extern fn LLVMDITypeGetName(DType: LLVMMetadataRef, Length: *c_int) [*]const char;
+pub extern fn LLVMDITypeGetName(DType: LLVMMetadataRef, Length: *usize) [*]const char;
 
 pub extern fn LLVMDITypeGetSizeInBits(DType: LLVMMetadataRef) u64;
 
@@ -572,13 +572,13 @@ pub extern fn LLVMDIBuilderGetOrCreateSubrange(
 pub extern fn LLVMDIBuilderGetOrCreateArray(
   Builder: LLVMDIBuilderRef,
   Data: *LLVMMetadataRef,
-  NumElements: c_int,
+  NumElements: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateExpression(
   Builder: LLVMDIBuilderRef,
   Addr: *u64,
-  Length: c_int,
+  Length: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDIBuilderCreateConstantValueExpression(
@@ -590,9 +590,9 @@ pub extern fn LLVMDIBuilderCreateGlobalVariableExpression(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Linkage: [*]const char,
-  LinkLen: c_int,
+  LinkLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   Ty: LLVMMetadataRef,
@@ -617,7 +617,7 @@ pub extern fn LLVMDIVariableGetLine(Var: LLVMMetadataRef) c_uint;
 pub extern fn LLVMTemporaryMDNode(
   Ctx: LLVMContextRef,
   Data: *LLVMMetadataRef,
-  NumElements: c_int,
+  NumElements: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMDisposeTemporaryMDNode(TempNode: LLVMMetadataRef) void;
@@ -631,9 +631,9 @@ pub extern fn LLVMDIBuilderCreateTempGlobalVariableFwdDecl(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Linkage: [*]const char,
-  LnkLen: c_int,
+  LnkLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   Ty: LLVMMetadataRef,
@@ -682,7 +682,7 @@ pub extern fn LLVMDIBuilderCreateAutoVariable(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   Ty: LLVMMetadataRef,
@@ -695,7 +695,7 @@ pub extern fn LLVMDIBuilderCreateParameterVariable(
   Builder: LLVMDIBuilderRef,
   Scope: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   ArgNo: c_uint,
   File: LLVMMetadataRef,
   LineNo: c_uint,
@@ -723,7 +723,7 @@ pub extern fn LLVMDIBuilderCreateLabel(
   Builder: LLVMDIBuilderRef,
   Context: LLVMMetadataRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   File: LLVMMetadataRef,
   LineNo: c_uint,
   AlwaysPreserve: LLVMBool,

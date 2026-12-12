@@ -12,35 +12,35 @@ pub extern fn lto_module_is_object_file_for_target(
   target_triple_prefix: [*]const char,
 ) lto_bool_t;
 
-pub extern fn lto_module_has_objc_category(mem: *const void, length: c_int) lto_bool_t;
+pub extern fn lto_module_has_objc_category(mem: *const void, length: usize) lto_bool_t;
 
-pub extern fn lto_module_is_object_file_in_memory(mem: *const void, length: c_int) lto_bool_t;
+pub extern fn lto_module_is_object_file_in_memory(mem: *const void, length: usize) lto_bool_t;
 
 pub extern fn lto_module_is_object_file_in_memory_for_target(
   mem: *const void,
-  length: c_int,
+  length: usize,
   target_triple_prefix: [*]const char,
 ) lto_bool_t;
 
 pub extern fn lto_module_create(path: [*]const char) lto_module_t;
 
-pub extern fn lto_module_create_from_memory(mem: *const void, length: c_int) lto_module_t;
+pub extern fn lto_module_create_from_memory(mem: *const void, length: usize) lto_module_t;
 
 pub extern fn lto_module_create_from_memory_with_path(
   mem: *const void,
-  length: c_int,
+  length: usize,
   path: [*]const char,
 ) lto_module_t;
 
 pub extern fn lto_module_create_in_local_context(
   mem: *const void,
-  length: c_int,
+  length: usize,
   path: [*]const char,
 ) lto_module_t;
 
 pub extern fn lto_module_create_in_codegen_context(
   mem: *const void,
-  length: c_int,
+  length: usize,
   path: [*]const char,
   cg: lto_code_gen_t,
 ) lto_module_t;
@@ -48,14 +48,14 @@ pub extern fn lto_module_create_in_codegen_context(
 pub extern fn lto_module_create_from_fd(
   fd: c_int,
   path: [*]const char,
-  file_size: c_int,
+  file_size: usize,
 ) lto_module_t;
 
 pub extern fn lto_module_create_from_fd_at_offset(
   fd: c_int,
   path: [*]const char,
-  file_size: c_int,
-  map_size: c_int,
+  file_size: usize,
+  map_size: usize,
   offset: c_off_t,
 ) lto_module_t;
 
@@ -122,13 +122,13 @@ pub extern fn lto_codegen_add_must_preserve_symbol(cg: lto_code_gen_t, symbol: [
 
 pub extern fn lto_codegen_write_merged_modules(cg: lto_code_gen_t, path: [*]const char) lto_bool_t;
 
-pub extern fn lto_codegen_compile(cg: lto_code_gen_t, length: *c_int) *const void;
+pub extern fn lto_codegen_compile(cg: lto_code_gen_t, length: *usize) *const void;
 
 pub extern fn lto_codegen_compile_to_file(cg: lto_code_gen_t, name: *[*]const char) lto_bool_t;
 
 pub extern fn lto_codegen_optimize(cg: lto_code_gen_t) lto_bool_t;
 
-pub extern fn lto_codegen_compile_optimized(cg: lto_code_gen_t, length: *c_int) *const void;
+pub extern fn lto_codegen_compile_optimized(cg: lto_code_gen_t, length: *usize) *const void;
 
 pub extern fn lto_api_version() c_uint;
 
@@ -156,7 +156,7 @@ pub extern fn lto_codegen_set_should_embed_uselists(
 
 pub extern fn lto_input_create(
   buffer: *const void,
-  buffer_size: c_int,
+  buffer_size: usize,
   path: [*]const char,
 ) lto_input_t;
 
@@ -166,11 +166,11 @@ pub extern fn lto_input_get_num_dependent_libraries(input: lto_input_t) c_uint;
 
 pub extern fn lto_input_get_dependent_library(
   input: lto_input_t,
-  index: c_int,
-  size: *c_int,
+  index: usize,
+  size: *usize,
 ) [*]const char;
 
-pub extern fn lto_runtime_lib_symbols_list(size: *c_int) *const [*]const char;
+pub extern fn lto_runtime_lib_symbols_list(size: *usize) *const [*]const char;
 
 pub extern fn thinlto_create_codegen() thinlto_code_gen_t;
 

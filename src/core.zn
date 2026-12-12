@@ -43,9 +43,9 @@ pub extern fn LLVMGetMDKindIDInContext(C: LLVMContextRef, Name: [*]const char, S
 
 pub extern fn LLVMGetMDKindID(Name: [*]const char, SLen: c_uint) c_uint;
 
-pub extern fn LLVMGetSyncScopeID(C: LLVMContextRef, Name: [*]const char, SLen: c_int) c_uint;
+pub extern fn LLVMGetSyncScopeID(C: LLVMContextRef, Name: [*]const char, SLen: usize) c_uint;
 
-pub extern fn LLVMGetEnumAttributeKindForName(Name: [*]const char, SLen: c_int) c_uint;
+pub extern fn LLVMGetEnumAttributeKindForName(Name: [*]const char, SLen: usize) c_uint;
 
 pub extern fn LLVMGetLastEnumAttributeKind() c_uint;
 
@@ -106,13 +106,13 @@ pub extern fn LLVMIsNewDbgInfoFormat(M: LLVMModuleRef) LLVMBool;
 
 pub extern fn LLVMSetIsNewDbgInfoFormat(M: LLVMModuleRef, UseNewFormat: LLVMBool) void;
 
-pub extern fn LLVMGetModuleIdentifier(M: LLVMModuleRef, Len: *c_int) [*]const char;
+pub extern fn LLVMGetModuleIdentifier(M: LLVMModuleRef, Len: *usize) [*]const char;
 
-pub extern fn LLVMSetModuleIdentifier(M: LLVMModuleRef, Ident: [*]const char, Len: c_int) void;
+pub extern fn LLVMSetModuleIdentifier(M: LLVMModuleRef, Ident: [*]const char, Len: usize) void;
 
-pub extern fn LLVMGetSourceFileName(M: LLVMModuleRef, Len: *c_int) [*]const char;
+pub extern fn LLVMGetSourceFileName(M: LLVMModuleRef, Len: *usize) [*]const char;
 
-pub extern fn LLVMSetSourceFileName(M: LLVMModuleRef, Name: [*]const char, Len: c_int) void;
+pub extern fn LLVMSetSourceFileName(M: LLVMModuleRef, Name: [*]const char, Len: usize) void;
 
 pub extern fn LLVMGetDataLayoutStr(M: LLVMModuleRef) [*]const char;
 
@@ -124,7 +124,7 @@ pub extern fn LLVMGetTarget(M: LLVMModuleRef) [*]const char;
 
 pub extern fn LLVMSetTarget(M: LLVMModuleRef, Triple: [*]const char) void;
 
-pub extern fn LLVMCopyModuleFlagsMetadata(M: LLVMModuleRef, Len: *c_int) *LLVMModuleFlagEntry;
+pub extern fn LLVMCopyModuleFlagsMetadata(M: LLVMModuleRef, Len: *usize) *LLVMModuleFlagEntry;
 
 pub extern fn LLVMDisposeModuleFlagsMetadata(Entries: *LLVMModuleFlagEntry) void;
 
@@ -136,7 +136,7 @@ pub extern fn LLVMModuleFlagEntriesGetFlagBehavior(
 pub extern fn LLVMModuleFlagEntriesGetKey(
   Entries: *LLVMModuleFlagEntry,
   Index: c_uint,
-  Len: *c_int,
+  Len: *usize,
 ) [*]const char;
 
 pub extern fn LLVMModuleFlagEntriesGetMetadata(
@@ -147,14 +147,14 @@ pub extern fn LLVMModuleFlagEntriesGetMetadata(
 pub extern fn LLVMGetModuleFlag(
   M: LLVMModuleRef,
   Key: [*]const char,
-  KeyLen: c_int,
+  KeyLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMAddModuleFlag(
   M: LLVMModuleRef,
   Behavior: LLVMModuleFlagBehavior,
   Key: [*]const char,
-  KeyLen: c_int,
+  KeyLen: usize,
   Val: LLVMMetadataRef,
 ) void;
 
@@ -168,29 +168,29 @@ pub extern fn LLVMPrintModuleToFile(
 
 pub extern fn LLVMPrintModuleToString(M: LLVMModuleRef) [*]char;
 
-pub extern fn LLVMGetModuleInlineAsm(M: LLVMModuleRef, Len: *c_int) [*]const char;
+pub extern fn LLVMGetModuleInlineAsm(M: LLVMModuleRef, Len: *usize) [*]const char;
 
-pub extern fn LLVMSetModuleInlineAsm2(M: LLVMModuleRef, Asm: [*]const char, Len: c_int) void;
+pub extern fn LLVMSetModuleInlineAsm2(M: LLVMModuleRef, Asm: [*]const char, Len: usize) void;
 
-pub extern fn LLVMAppendModuleInlineAsm(M: LLVMModuleRef, Asm: [*]const char, Len: c_int) void;
+pub extern fn LLVMAppendModuleInlineAsm(M: LLVMModuleRef, Asm: [*]const char, Len: usize) void;
 
 pub extern fn LLVMGetInlineAsm(
   Ty: LLVMTypeRef,
   AsmString: [*]const char,
-  AsmStringSize: c_int,
+  AsmStringSize: usize,
   Constraints: [*]const char,
-  ConstraintsSize: c_int,
+  ConstraintsSize: usize,
   HasSideEffects: LLVMBool,
   IsAlignStack: LLVMBool,
   Dialect: LLVMInlineAsmDialect,
   CanThrow: LLVMBool,
 ) LLVMValueRef;
 
-pub extern fn LLVMGetInlineAsmAsmString(InlineAsmVal: LLVMValueRef, Len: *c_int) [*]const char;
+pub extern fn LLVMGetInlineAsmAsmString(InlineAsmVal: LLVMValueRef, Len: *usize) [*]const char;
 
 pub extern fn LLVMGetInlineAsmConstraintString(
   InlineAsmVal: LLVMValueRef,
-  Len: *c_int,
+  Len: *usize,
 ) [*]const char;
 
 pub extern fn LLVMGetInlineAsmDialect(InlineAsmVal: LLVMValueRef) LLVMInlineAsmDialect;
@@ -218,16 +218,16 @@ pub extern fn LLVMGetPreviousNamedMetadata(NamedMDNode: LLVMNamedMDNodeRef) LLVM
 pub extern fn LLVMGetNamedMetadata(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
 ) LLVMNamedMDNodeRef;
 
 pub extern fn LLVMGetOrInsertNamedMetadata(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
 ) LLVMNamedMDNodeRef;
 
-pub extern fn LLVMGetNamedMetadataName(NamedMD: LLVMNamedMDNodeRef, NameLen: *c_int) [*]const char;
+pub extern fn LLVMGetNamedMetadataName(NamedMD: LLVMNamedMDNodeRef, NameLen: *usize) [*]const char;
 
 pub extern fn LLVMGetNamedMetadataNumOperands(M: LLVMModuleRef, Name: [*]const char) c_uint;
 
@@ -260,7 +260,7 @@ pub extern fn LLVMAddFunction(
 pub extern fn LLVMGetOrInsertFunction(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   FunctionTy: LLVMTypeRef,
 ) LLVMValueRef;
 
@@ -269,7 +269,7 @@ pub extern fn LLVMGetNamedFunction(M: LLVMModuleRef, Name: [*]const char) LLVMVa
 pub extern fn LLVMGetNamedFunctionWithLength(
   M: LLVMModuleRef,
   Name: [*]const char,
-  Length: c_int,
+  Length: usize,
 ) LLVMValueRef;
 
 pub extern fn LLVMGetFirstFunction(M: LLVMModuleRef) LLVMValueRef;
@@ -476,9 +476,9 @@ pub extern fn LLVMTypeOf(Val: LLVMValueRef) LLVMTypeRef;
 
 pub extern fn LLVMGetValueKind(Val: LLVMValueRef) LLVMValueKind;
 
-pub extern fn LLVMGetValueName2(Val: LLVMValueRef, Length: *c_int) [*]const char;
+pub extern fn LLVMGetValueName2(Val: LLVMValueRef, Length: *usize) [*]const char;
 
-pub extern fn LLVMSetValueName2(Val: LLVMValueRef, Name: [*]const char, NameLen: c_int) void;
+pub extern fn LLVMSetValueName2(Val: LLVMValueRef, Name: [*]const char, NameLen: usize) void;
 
 pub extern fn LLVMDumpValue(Val: LLVMValueRef) void;
 
@@ -757,7 +757,7 @@ pub extern fn LLVMConstStringInContext(
 pub extern fn LLVMConstStringInContext2(
   C: LLVMContextRef,
   Str: [*]const char,
-  Length: c_int,
+  Length: usize,
   DontNullTerminate: LLVMBool,
 ) LLVMValueRef;
 
@@ -769,9 +769,9 @@ pub extern fn LLVMConstString(
 
 pub extern fn LLVMIsConstantString(c: LLVMValueRef) LLVMBool;
 
-pub extern fn LLVMGetAsString(c: LLVMValueRef, Length: *c_int) [*]const char;
+pub extern fn LLVMGetAsString(c: LLVMValueRef, Length: *usize) [*]const char;
 
-pub extern fn LLVMGetRawDataValues(c: LLVMValueRef, SizeInBytes: *c_int) [*]const char;
+pub extern fn LLVMGetRawDataValues(c: LLVMValueRef, SizeInBytes: *usize) [*]const char;
 
 pub extern fn LLVMConstStructInContext(
   C: LLVMContextRef,
@@ -801,7 +801,7 @@ pub extern fn LLVMConstArray2(
 pub extern fn LLVMConstDataArray(
   ElementTy: LLVMTypeRef,
   Data: [*]const char,
-  SizeInBytes: c_int,
+  SizeInBytes: usize,
 ) LLVMValueRef;
 
 pub extern fn LLVMConstNamedStruct(
@@ -964,7 +964,7 @@ pub extern fn LLVMGlobalAddDebugInfo(Global: LLVMValueRef, GVE: LLVMMetadataRef)
 
 pub extern fn LLVMGlobalCopyAllMetadata(
   Value: LLVMValueRef,
-  NumEntries: *c_int,
+  NumEntries: *usize,
 ) *LLVMValueMetadataEntry;
 
 pub extern fn LLVMDisposeValueMetadataEntries(Entries: *LLVMValueMetadataEntry) void;
@@ -993,7 +993,7 @@ pub extern fn LLVMGetNamedGlobal(M: LLVMModuleRef, Name: [*]const char) LLVMValu
 pub extern fn LLVMGetNamedGlobalWithLength(
   M: LLVMModuleRef,
   Name: [*]const char,
-  Length: c_int,
+  Length: usize,
 ) LLVMValueRef;
 
 pub extern fn LLVMGetFirstGlobal(M: LLVMModuleRef) LLVMValueRef;
@@ -1037,7 +1037,7 @@ pub extern fn LLVMAddAlias2(
 pub extern fn LLVMGetNamedGlobalAlias(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
 ) LLVMValueRef;
 
 pub extern fn LLVMGetFirstGlobalAlias(M: LLVMModuleRef) LLVMValueRef;
@@ -1060,7 +1060,7 @@ pub extern fn LLVMGetPersonalityFn(Fn: LLVMValueRef) LLVMValueRef;
 
 pub extern fn LLVMSetPersonalityFn(Fn: LLVMValueRef, PersonalityFn: LLVMValueRef) void;
 
-pub extern fn LLVMLookupIntrinsicID(Name: [*]const char, NameLen: c_int) c_uint;
+pub extern fn LLVMLookupIntrinsicID(Name: [*]const char, NameLen: usize) c_uint;
 
 pub extern fn LLVMGetIntrinsicID(Fn: LLVMValueRef) c_uint;
 
@@ -1068,31 +1068,31 @@ pub extern fn LLVMGetIntrinsicDeclaration(
   Mod: LLVMModuleRef,
   ID: c_uint,
   ParamTypes: *LLVMTypeRef,
-  ParamCount: c_int,
+  ParamCount: usize,
 ) LLVMValueRef;
 
 pub extern fn LLVMIntrinsicGetType(
   Ctx: LLVMContextRef,
   ID: c_uint,
   ParamTypes: *LLVMTypeRef,
-  ParamCount: c_int,
+  ParamCount: usize,
 ) LLVMTypeRef;
 
-pub extern fn LLVMIntrinsicGetName(ID: c_uint, NameLength: *c_int) [*]const char;
+pub extern fn LLVMIntrinsicGetName(ID: c_uint, NameLength: *usize) [*]const char;
 
 pub extern fn LLVMIntrinsicCopyOverloadedName(
   ID: c_uint,
   ParamTypes: *LLVMTypeRef,
-  ParamCount: c_int,
-  NameLength: *c_int,
+  ParamCount: usize,
+  NameLength: *usize,
 ) [*]char;
 
 pub extern fn LLVMIntrinsicCopyOverloadedName2(
   Mod: LLVMModuleRef,
   ID: c_uint,
   ParamTypes: *LLVMTypeRef,
-  ParamCount: c_int,
-  NameLength: *c_int,
+  ParamCount: usize,
+  NameLength: *usize,
 ) [*]char;
 
 pub extern fn LLVMIntrinsicIsOverloaded(ID: c_uint) LLVMBool;
@@ -1184,7 +1184,7 @@ pub extern fn LLVMSetParamAlignment(Arg: LLVMValueRef, Align: c_uint) void;
 pub extern fn LLVMAddGlobalIFunc(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
   Ty: LLVMTypeRef,
   AddrSpace: c_uint,
   Resolver: LLVMValueRef,
@@ -1193,7 +1193,7 @@ pub extern fn LLVMAddGlobalIFunc(
 pub extern fn LLVMGetNamedGlobalIFunc(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: c_int,
+  NameLen: usize,
 ) LLVMValueRef;
 
 pub extern fn LLVMGetFirstGlobalIFunc(M: LLVMModuleRef) LLVMValueRef;
@@ -1215,13 +1215,13 @@ pub extern fn LLVMRemoveGlobalIFunc(IFunc: LLVMValueRef) void;
 pub extern fn LLVMMDStringInContext2(
   C: LLVMContextRef,
   Str: [*]const char,
-  SLen: c_int,
+  SLen: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMMDNodeInContext2(
   C: LLVMContextRef,
   MDs: *LLVMMetadataRef,
-  Count: c_int,
+  Count: usize,
 ) LLVMMetadataRef;
 
 pub extern fn LLVMMetadataAsValue(C: LLVMContextRef, MD: LLVMMetadataRef) LLVMValueRef;
@@ -1258,14 +1258,14 @@ pub extern fn LLVMMDNode(Vals: *LLVMValueRef, Count: c_uint) LLVMValueRef;
 
 pub extern fn LLVMCreateOperandBundle(
   Tag: [*]const char,
-  TagLen: c_int,
+  TagLen: usize,
   Args: *LLVMValueRef,
   NumArgs: c_uint,
 ) LLVMOperandBundleRef;
 
 pub extern fn LLVMDisposeOperandBundle(Bundle: LLVMOperandBundleRef) void;
 
-pub extern fn LLVMGetOperandBundleTag(Bundle: LLVMOperandBundleRef, Len: *c_int) [*]const char;
+pub extern fn LLVMGetOperandBundleTag(Bundle: LLVMOperandBundleRef, Len: *usize) [*]const char;
 
 pub extern fn LLVMGetNumOperandBundleArgs(Bundle: LLVMOperandBundleRef) c_uint;
 
@@ -1351,7 +1351,7 @@ pub extern fn LLVMSetMetadata(Val: LLVMValueRef, KindID: c_uint, Node: LLVMValue
 
 pub extern fn LLVMInstructionGetAllMetadataOtherThanDebugLoc(
   Instr: LLVMValueRef,
-  NumEntries: *c_int,
+  NumEntries: *usize,
 ) *LLVMValueMetadataEntry;
 
 pub extern fn LLVMGetInstructionParent(Inst: LLVMValueRef) LLVMBasicBlockRef;
@@ -2462,20 +2462,20 @@ pub extern fn LLVMCreateMemoryBufferWithSTDIN(
 
 pub extern fn LLVMCreateMemoryBufferWithMemoryRange(
   InputData: [*]const char,
-  InputDataLength: c_int,
+  InputDataLength: usize,
   BufferName: [*]const char,
   RequiresNullTerminator: LLVMBool,
 ) LLVMMemoryBufferRef;
 
 pub extern fn LLVMCreateMemoryBufferWithMemoryRangeCopy(
   InputData: [*]const char,
-  InputDataLength: c_int,
+  InputDataLength: usize,
   BufferName: [*]const char,
 ) LLVMMemoryBufferRef;
 
 pub extern fn LLVMGetBufferStart(MemBuf: LLVMMemoryBufferRef) [*]const char;
 
-pub extern fn LLVMGetBufferSize(MemBuf: LLVMMemoryBufferRef) c_int;
+pub extern fn LLVMGetBufferSize(MemBuf: LLVMMemoryBufferRef) usize;
 
 pub extern fn LLVMDisposeMemoryBuffer(MemBuf: LLVMMemoryBufferRef) void;
 

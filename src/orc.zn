@@ -22,9 +22,9 @@ pub extern fn LLVMOrcExecutionSessionLookup(
   ES: LLVMOrcExecutionSessionRef,
   K: LLVMOrcLookupKind,
   SearchOrder: LLVMOrcCJITDylibSearchOrder,
-  SearchOrderSize: c_int,
+  SearchOrderSize: usize,
   Symbols: LLVMOrcCLookupSet,
-  SymbolsSize: c_int,
+  SymbolsSize: usize,
   HandleResult: LLVMOrcExecutionSessionLookupHandleResultFunction,
   Ctx: *void,
 ) void;
@@ -52,7 +52,7 @@ pub extern fn LLVMOrcCreateCustomMaterializationUnit(
   Name: [*]const char,
   Ctx: *void,
   Syms: LLVMOrcCSymbolFlagsMapPairs,
-  NumSyms: c_int,
+  NumSyms: usize,
   InitSym: LLVMOrcSymbolStringPoolEntryRef,
   Materialize: LLVMOrcMaterializationUnitMaterializeFunction,
   Discard: LLVMOrcMaterializationUnitDiscardFunction,
@@ -61,7 +61,7 @@ pub extern fn LLVMOrcCreateCustomMaterializationUnit(
 
 pub extern fn LLVMOrcAbsoluteSymbols(
   Syms: LLVMOrcCSymbolMapPairs,
-  NumPairs: c_int,
+  NumPairs: usize,
 ) LLVMOrcMaterializationUnitRef;
 
 pub extern fn LLVMOrcLazyReexports(
@@ -69,7 +69,7 @@ pub extern fn LLVMOrcLazyReexports(
   ISM: LLVMOrcIndirectStubsManagerRef,
   SourceRef: LLVMOrcJITDylibRef,
   CallableAliases: LLVMOrcCSymbolAliasMapPairs,
-  NumPairs: c_int,
+  NumPairs: usize,
 ) LLVMOrcMaterializationUnitRef;
 
 pub extern fn LLVMOrcDisposeMaterializationResponsibility(
@@ -86,7 +86,7 @@ pub extern fn LLVMOrcMaterializationResponsibilityGetExecutionSession(
 
 pub extern fn LLVMOrcMaterializationResponsibilityGetSymbols(
   MR: LLVMOrcMaterializationResponsibilityRef,
-  NumPairs: *c_int,
+  NumPairs: *usize,
 ) LLVMOrcCSymbolFlagsMapPairs;
 
 pub extern fn LLVMOrcDisposeCSymbolFlagsMap(Pairs: LLVMOrcCSymbolFlagsMapPairs) void;
@@ -97,7 +97,7 @@ pub extern fn LLVMOrcMaterializationResponsibilityGetInitializerSymbol(
 
 pub extern fn LLVMOrcMaterializationResponsibilityGetRequestedSymbols(
   MR: LLVMOrcMaterializationResponsibilityRef,
-  NumSymbols: *c_int,
+  NumSymbols: *usize,
 ) *LLVMOrcSymbolStringPoolEntryRef;
 
 pub extern fn LLVMOrcDisposeSymbols(Symbols: *LLVMOrcSymbolStringPoolEntryRef) void;
@@ -105,19 +105,19 @@ pub extern fn LLVMOrcDisposeSymbols(Symbols: *LLVMOrcSymbolStringPoolEntryRef) v
 pub extern fn LLVMOrcMaterializationResponsibilityNotifyResolved(
   MR: LLVMOrcMaterializationResponsibilityRef,
   Symbols: LLVMOrcCSymbolMapPairs,
-  NumPairs: c_int,
+  NumPairs: usize,
 ) LLVMErrorRef;
 
 pub extern fn LLVMOrcMaterializationResponsibilityNotifyEmitted(
   MR: LLVMOrcMaterializationResponsibilityRef,
   SymbolDepGroups: *LLVMOrcCSymbolDependenceGroup,
-  NumSymbolDepGroups: c_int,
+  NumSymbolDepGroups: usize,
 ) LLVMErrorRef;
 
 pub extern fn LLVMOrcMaterializationResponsibilityDefineMaterializing(
   MR: LLVMOrcMaterializationResponsibilityRef,
   Pairs: LLVMOrcCSymbolFlagsMapPairs,
-  NumPairs: c_int,
+  NumPairs: usize,
 ) LLVMErrorRef;
 
 pub extern fn LLVMOrcMaterializationResponsibilityFailMaterialization(
@@ -132,7 +132,7 @@ pub extern fn LLVMOrcMaterializationResponsibilityReplace(
 pub extern fn LLVMOrcMaterializationResponsibilityDelegate(
   MR: LLVMOrcMaterializationResponsibilityRef,
   Symbols: *LLVMOrcSymbolStringPoolEntryRef,
-  NumSymbols: c_int,
+  NumSymbols: usize,
   Result: *LLVMOrcMaterializationResponsibilityRef,
 ) LLVMErrorRef;
 

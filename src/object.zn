@@ -16,7 +16,7 @@ pub extern fn LLVMBinaryGetType(BR: LLVMBinaryRef) LLVMBinaryType;
 pub extern fn LLVMMachOUniversalBinaryCopyObjectForArch(
   BR: LLVMBinaryRef,
   Arch: [*]const char,
-  ArchLen: c_int,
+  ArchLen: usize,
   ErrorMessage: *[*]char,
 ) LLVMBinaryRef;
 

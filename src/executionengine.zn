@@ -46,14 +46,14 @@ pub extern fn LLVMCreateJITCompilerForModule(
 
 pub extern fn LLVMInitializeMCJITCompilerOptions(
   Options: *LLVMMCJITCompilerOptions,
-  SizeOfOptions: c_int,
+  SizeOfOptions: usize,
 ) void;
 
 pub extern fn LLVMCreateMCJITCompilerForModule(
   OutJIT: *LLVMExecutionEngineRef,
   M: LLVMModuleRef,
   Options: *LLVMMCJITCompilerOptions,
-  SizeOfOptions: c_int,
+  SizeOfOptions: usize,
   OutError: *[*]char,
 ) LLVMBool;
 

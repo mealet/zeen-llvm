@@ -79,7 +79,7 @@ pub struct LLVMOrcCSymbolAliasMapPair {
 
 pub struct LLVMOrcCSymbolsList {
   pub Symbols: *LLVMOrcSymbolStringPoolEntryRef,
-  pub Length: c_int,
+  pub Length: usize,
 }
 
 pub alias LLVMOrcJITDylibRef = *LLVMOrcOpaqueJITDylib;
@@ -94,7 +94,7 @@ pub alias LLVMOrcCDependenceMapPairs = *LLVMOrcCDependenceMapPair;
 pub struct LLVMOrcCSymbolDependenceGroup {
   pub Symbols: LLVMOrcCSymbolsList,
   pub Dependencies: LLVMOrcCDependenceMapPairs,
-  pub NumDependencies: c_int,
+  pub NumDependencies: usize,
 }
 
 pub alias LLVMOrcJITDylibLookupFlags = c_int;
@@ -113,7 +113,7 @@ pub struct LLVMOrcCLookupSetElement {
 
 pub struct LTOObjectBuffer {
   pub Buffer: [*]const char,
-  pub Size: c_int,
+  pub Size: usize,
 }
 
 pub alias LLVMMemoryBufferRef = *LLVMOpaqueMemoryBuffer;
@@ -338,7 +338,7 @@ pub alias LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction = fn(
   LLVMOrcJITDylibRef,
   LLVMOrcJITDylibLookupFlags,
   LLVMOrcCLookupSet,
-  c_int,
+  usize,
 ) LLVMErrorRef;
 
 pub alias LLVMOrcDisposeCAPIDefinitionGeneratorFunction = fn(*void) void;
@@ -381,7 +381,7 @@ pub alias LLVMOrcDumpObjectsRef = *LLVMOrcOpaqueDumpObjects;
 pub alias LLVMOrcExecutionSessionLookupHandleResultFunction = fn(
   LLVMErrorRef,
   LLVMOrcCSymbolMapPairs,
-  c_int,
+  usize,
   *void,
 ) void;
 
@@ -397,7 +397,7 @@ pub alias LLVMOrcLLJITRef = *LLVMOrcOpaqueLLJIT;
 
 pub alias LLVMLinkerMode = c_int;
 
-pub alias lto_bool_t = c_int;
+pub alias lto_bool_t = c_uchar;
 
 pub alias lto_symbol_attributes = c_int;
 
