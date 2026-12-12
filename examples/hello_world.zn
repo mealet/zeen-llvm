@@ -63,6 +63,8 @@ fn main() {
     @panic("failed to emit object file");
   }
 
+  @println("emitted `hello.o`");
+
   LLVMDisposeMessage(layout);
   LLVMDisposeTargetData(data);
   LLVMDisposeTargetMachine(machine);
