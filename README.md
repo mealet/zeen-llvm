@@ -8,5 +8,4 @@ zora add https://github.com/mealet/zeen-llvm
 zora check
 ```
 
-## Usage
-Soon...
+See example of "Hello, World" program here: [examples/hello_world.zn](examples/hello_world.zn)
