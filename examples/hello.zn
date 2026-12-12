@@ -1,0 +1,61 @@
+use llvm.core;
+use llvm.target;
+use llvm.types;
+use std.c.string;
+
+fn main() {
+  const ctx = LLVMContextCreate();
+  const module = LLVMModuleCreateWithNameInContext("hello", ctx);
+  const int32 = LLVMInt32TypeInContext(ctx);
+  const fn_type = LLVMFunctionType(int32, nullptr, 0, 0);
+  const main_fn = LLVMAddFunction(module, "main", fn_type);
+  const entry = LLVMAppendBasicBlockInContext(ctx, main_fn, "entry");
+  const builder = LLVMCreateBuilderInContext(ctx);
+  LLVMPositionBuilderAtEnd(builder, entry);
+  let _ = LLVMBuildRet(builder, LLVMConstInt(int32, 42, 0));
+
+  let error = @as([*]char, nullptr);
+  const printed = LLVMPrintModuleToFile(module, "hello.ll", &error);
+  if (printed != 0) {
+    const len = strlen(error);
+    @println("ir error: {}", error[0..len]);
+    LLVMDisposeMessage(error);
+  }
+
+  LLVMInitializeNative();
+  const triple = LLVMGetDefaultTargetTriple();
+  let target: LLVMTargetRef = nullptr;
+  const found = LLVMGetTargetFromTriple(triple, &target, &error);
+  if (found != 0) {
+    const len = strlen(error);
+    @println("target error: {}", error[0..len]);
+    LLVMDisposeMessage(error);
+  }
+
+  const cpu = LLVMGetHostCPUName();
+  const features = LLVMGetHostCPUFeatures();
+  const machine = LLVMCreateTargetMachine(target, triple, cpu, features, LLVMCodeGenLevelDefault, LLVMRelocDefault, LLVMCodeModelDefault);
+  const data = LLVMCreateTargetDataLayout(machine);
+  const layout = LLVMCopyStringRepOfTargetData(data);
+  LLVMSetDataLayout(module, layout);
+  LLVMSetTarget(module, triple);
+
+  const emitted = LLVMTargetMachineEmitToFile(machine, module, "hello.o", LLVMObjectFile, &error);
+  if (emitted != 0) {
+    const len = strlen(error);
+    @println("emit error: {}", error[0..len]);
+    LLVMDisposeMessage(error);
+  }
+
+  LLVMDisposeMessage(layout);
+  LLVMDisposeTargetData(data);
+  LLVMDisposeTargetMachine(machine);
+  LLVMDisposeMessage(cpu);
+  LLVMDisposeMessage(features);
+  LLVMDisposeMessage(triple);
+  LLVMDisposeBuilder(builder);
+  LLVMDisposeModule(module);
+  LLVMContextDispose(ctx);
+
+  @println("wrote hello.ll and hello.o");
+}
