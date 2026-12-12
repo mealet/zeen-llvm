@@ -1,49 +1,44 @@
 use llvm.core;
 use llvm.target;
-use llvm.targetmachine;
 use llvm.types;
 
-use std.c.string;
-
 fn main() {
+  // Context, module and IR builder
   const ctx = LLVMContextCreate();
   const module = LLVMModuleCreateWithNameInContext("hello", ctx);
   const builder = LLVMCreateBuilderInContext(ctx);
 
+  // `i32 main() { ... }`
   const int32 = LLVMInt32TypeInContext(ctx);
-  const fn_type = LLVMFunctionType(int32, nullptr, 0, 0);
-
-  const main_fn = LLVMAddFunction(module, "main", fn_type);
+  const main_type = LLVMFunctionType(int32, nullptr, 0, 0);
+  const main_fn = LLVMAddFunction(module, "main", main_type);
   const entry = LLVMAppendBasicBlockInContext(ctx, main_fn, "entry");
 
   LLVMPositionBuilderAtEnd(builder, entry);
 
-  let _ = LLVMBuildRet(builder, LLVMConstInt(int32, 42, 0));
+  // `puts("Hello, World!")`, string is global
+  const message = LLVMBuildGlobalString(builder, "Hello, World!", "message");
+  const char_ptr = LLVMPointerTypeInContext(ctx, 0);
+  const puts_type = LLVMFunctionType(int32, &{char_ptr}[0], 1, 0);
+  const puts_fn = LLVMAddFunction(module, "puts", puts_type);
 
-  let error = @as([*]char, nullptr);
-  const printed = LLVMPrintModuleToFile(module, "hello.ll", &error);
+  let _ = LLVMBuildCall2(builder, puts_type, puts_fn, &{message}[0], 1, "puts_call");
 
-  if (printed != 0) {
-    const len = strlen(error);
-    @println("ir error: {}", error[0..len]);
-    LLVMDisposeMessage(error);
-  }
+  // `return 0`
+  let _ = LLVMBuildRet(builder, LLVMConstInt(int32, 0, 0));
 
-  let _ = LLVMInitializeNativeTarget();
-  let _ = LLVMInitializeNativeAsmPrinter();
-  let _ = LLVMInitializeNativeAsmParser();
+  // Targets initialization
+  LLVMInitializeNative();
 
   const triple = LLVMGetDefaultTargetTriple();
   let target: LLVMTargetRef = nullptr;
-  const found = LLVMGetTargetFromTriple(triple, &target, &error);
+  let error = @as([*]char, nullptr);
 
-  if (found != 0) {
-    const len = strlen(error);
-    @println("target error: {}", error[0..len]);
-
-    LLVMDisposeMessage(error);
+  if (LLVMGetTargetFromTriple(triple, &target, &error) != 0) {
+    @panic("unknown target triple");
   }
 
+  // PIC is required, or clang cannot link the object as PIE
   const cpu = LLVMGetHostCPUName();
   const features = LLVMGetHostCPUFeatures();
   const machine = LLVMCreateTargetMachine(
@@ -52,23 +47,20 @@ fn main() {
     cpu,
     features,
     LLVMCodeGenLevelDefault,
-    LLVMRelocDefault,
+    LLVMRelocPIC,
     LLVMCodeModelDefault,
   );
 
+  // The data layout and triple are required module attributes
   const data = LLVMCreateTargetDataLayout(machine);
   const layout = LLVMCopyStringRepOfTargetData(data);
 
   LLVMSetDataLayout(module, layout);
   LLVMSetTarget(module, triple);
 
-  const emitted = LLVMTargetMachineEmitToFile(machine, module, "hello.o", LLVMObjectFile, &error);
-
-  if (emitted != 0) {
-    const len = strlen(error);
-    @println("emit error: {}", error[0..len]);
-
-    LLVMDisposeMessage(error);
+  // Emmiting object file
+  if (LLVMTargetMachineEmitToFile(machine, module, "hello.o", LLVMObjectFile, &error) != 0) {
+    @panic("failed to emit object file");
   }
 
   LLVMDisposeMessage(layout);
@@ -80,6 +72,4 @@ fn main() {
   LLVMDisposeBuilder(builder);
   LLVMDisposeModule(module);
   LLVMContextDispose(ctx);
-
-  @println("wrote hello.ll and hello.o");
 }

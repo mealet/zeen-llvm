@@ -6,18 +6,14 @@ zora test
 
 mkdir -p dist
 
-zeen examples/hello.zn dist/hello --pkg llvm=src --link LLVM-22
+zeen examples/hello_world.zn dist/hello --pkg llvm=src --link LLVM-22
 
 (cd dist && ./hello)
 
 clang dist/hello.o -o dist/hello-bin
 
-set +e
-./dist/hello-bin
-status=$?
-set -e
+output=$(./dist/hello-bin)
 
-test "$status" -eq 42
-grep -q "ret i32 42" dist/hello.ll
+test "$output" = "Hello, World!"
 
 echo "llvm bindings ok"
