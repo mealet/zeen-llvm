@@ -1,0 +1,40 @@
+use llvm.types;
+use std.c.types;
+use std.testing;
+
+/// @test
+pub fn int_predicates_match_llvm_c() {
+  assert_eq(LLVMIntEQ, @as(c_int, 32));
+  assert_eq(LLVMIntSLT, @as(c_int, 40));
+  assert_eq(LLVMIntSLE, @as(c_int, 41));
+}
+
+/// @test
+pub fn real_predicates_match_llvm_c() {
+  assert_eq(LLVMRealOEQ, @as(c_int, 1));
+  assert_eq(LLVMRealOLE, @as(c_int, 5));
+  assert_eq(LLVMRealUNE, @as(c_int, 14));
+  assert_eq(LLVMRealPredicateTrue, @as(c_int, 15));
+}
+
+/// @test
+pub fn type_kinds_match_llvm_c() {
+  assert_eq(LLVMIntegerTypeKind, @as(c_int, 8));
+  assert_eq(LLVMFunctionTypeKind, @as(c_int, 9));
+  assert_eq(LLVMPointerTypeKind, @as(c_int, 12));
+}
+
+/// @test
+pub fn target_enums_match_llvm_c() {
+  assert_eq(LLVMCodeGenLevelDefault, @as(c_int, 2));
+  assert_eq(LLVMRelocPIC, @as(c_int, 2));
+  assert_eq(LLVMCodeModelJITDefault, @as(c_int, 1));
+  assert_eq(LLVMObjectFile, @as(c_int, 1));
+}
+
+/// @test
+pub fn linkage_values_match_llvm_c() {
+  assert_eq(LLVMExternalLinkage, @as(c_int, 0));
+  assert_eq(LLVMInternalLinkage, @as(c_int, 8));
+  assert_eq(LLVMLinkerPrivateWeakLinkage, @as(c_int, 16));
+}
