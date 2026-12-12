@@ -1,404 +1,2502 @@
 use llvm.types;
 use std.c.types;
 
+pub extern fn LLVMShutdown() void;
+
+pub extern fn LLVMGetVersion(Major: *c_uint, Minor: *c_uint, Patch: *c_uint) void;
+
+pub extern fn LLVMCreateMessage(Message: [*]const char) [*]char;
+
+pub extern fn LLVMDisposeMessage(Message: [*]char) void;
+
 pub extern fn LLVMContextCreate() LLVMContextRef;
+
+pub extern fn LLVMGetGlobalContext() LLVMContextRef;
+
+pub extern fn LLVMContextSetDiagnosticHandler(
+  C: LLVMContextRef,
+  Handler: LLVMDiagnosticHandler,
+  DiagnosticContext: *void,
+) void;
+
+pub extern fn LLVMContextGetDiagnosticHandler(C: LLVMContextRef) LLVMDiagnosticHandler;
+
+pub extern fn LLVMContextGetDiagnosticContext(C: LLVMContextRef) *void;
+
+pub extern fn LLVMContextSetYieldCallback(
+  C: LLVMContextRef,
+  Callback: LLVMYieldCallback,
+  OpaqueHandle: *void,
+) void;
+
+pub extern fn LLVMContextShouldDiscardValueNames(C: LLVMContextRef) LLVMBool;
+
+pub extern fn LLVMContextSetDiscardValueNames(C: LLVMContextRef, Discard: LLVMBool) void;
+
 pub extern fn LLVMContextDispose(C: LLVMContextRef) void;
+
+pub extern fn LLVMGetDiagInfoDescription(DI: LLVMDiagnosticInfoRef) [*]char;
+
+pub extern fn LLVMGetDiagInfoSeverity(DI: LLVMDiagnosticInfoRef) LLVMDiagnosticSeverity;
+
+pub extern fn LLVMGetMDKindIDInContext(C: LLVMContextRef, Name: [*]const char, SLen: c_uint) c_uint;
+
+pub extern fn LLVMGetMDKindID(Name: [*]const char, SLen: c_uint) c_uint;
+
+pub extern fn LLVMGetSyncScopeID(C: LLVMContextRef, Name: [*]const char, SLen: c_int) c_uint;
+
+pub extern fn LLVMGetEnumAttributeKindForName(Name: [*]const char, SLen: c_int) c_uint;
+
+pub extern fn LLVMGetLastEnumAttributeKind() c_uint;
+
+pub extern fn LLVMCreateEnumAttribute(C: LLVMContextRef, KindID: c_uint, Val: u64) LLVMAttributeRef;
+
+pub extern fn LLVMGetEnumAttributeKind(A: LLVMAttributeRef) c_uint;
+
+pub extern fn LLVMGetEnumAttributeValue(A: LLVMAttributeRef) u64;
+
+pub extern fn LLVMCreateTypeAttribute(
+  C: LLVMContextRef,
+  KindID: c_uint,
+  type_ref: LLVMTypeRef,
+) LLVMAttributeRef;
+
+pub extern fn LLVMGetTypeAttributeValue(A: LLVMAttributeRef) LLVMTypeRef;
+
+pub extern fn LLVMCreateConstantRangeAttribute(
+  C: LLVMContextRef,
+  KindID: c_uint,
+  NumBits: c_uint,
+  LowerWords: [*]u64,
+  UpperWords: [*]u64,
+) LLVMAttributeRef;
+
+pub extern fn LLVMCreateStringAttribute(
+  C: LLVMContextRef,
+  K: [*]const char,
+  KLength: c_uint,
+  V: [*]const char,
+  VLength: c_uint,
+) LLVMAttributeRef;
+
+pub extern fn LLVMGetStringAttributeKind(A: LLVMAttributeRef, Length: *c_uint) [*]const char;
+
+pub extern fn LLVMGetStringAttributeValue(A: LLVMAttributeRef, Length: *c_uint) [*]const char;
+
+pub extern fn LLVMIsEnumAttribute(A: LLVMAttributeRef) LLVMBool;
+
+pub extern fn LLVMIsStringAttribute(A: LLVMAttributeRef) LLVMBool;
+
+pub extern fn LLVMIsTypeAttribute(A: LLVMAttributeRef) LLVMBool;
+
+pub extern fn LLVMGetTypeByName2(C: LLVMContextRef, Name: [*]const char) LLVMTypeRef;
+
+pub extern fn LLVMModuleCreateWithName(ModuleID: [*]const char) LLVMModuleRef;
 
 pub extern fn LLVMModuleCreateWithNameInContext(
   ModuleID: [*]const char,
   C: LLVMContextRef,
 ) LLVMModuleRef;
+
 pub extern fn LLVMCloneModule(M: LLVMModuleRef) LLVMModuleRef;
+
 pub extern fn LLVMDisposeModule(M: LLVMModuleRef) void;
+
+pub extern fn LLVMIsNewDbgInfoFormat(M: LLVMModuleRef) LLVMBool;
+
+pub extern fn LLVMSetIsNewDbgInfoFormat(M: LLVMModuleRef, UseNewFormat: LLVMBool) void;
+
+pub extern fn LLVMGetModuleIdentifier(M: LLVMModuleRef, Len: *c_int) [*]const char;
+
+pub extern fn LLVMSetModuleIdentifier(M: LLVMModuleRef, Ident: [*]const char, Len: c_int) void;
+
+pub extern fn LLVMGetSourceFileName(M: LLVMModuleRef, Len: *c_int) [*]const char;
+
+pub extern fn LLVMSetSourceFileName(M: LLVMModuleRef, Name: [*]const char, Len: c_int) void;
+
+pub extern fn LLVMGetDataLayoutStr(M: LLVMModuleRef) [*]const char;
+
+pub extern fn LLVMGetDataLayout(M: LLVMModuleRef) [*]const char;
+
+pub extern fn LLVMSetDataLayout(M: LLVMModuleRef, DataLayoutStr: [*]const char) void;
+
+pub extern fn LLVMGetTarget(M: LLVMModuleRef) [*]const char;
+
+pub extern fn LLVMSetTarget(M: LLVMModuleRef, Triple: [*]const char) void;
+
+pub extern fn LLVMCopyModuleFlagsMetadata(M: LLVMModuleRef, Len: *c_int) *LLVMModuleFlagEntry;
+
+pub extern fn LLVMDisposeModuleFlagsMetadata(Entries: *LLVMModuleFlagEntry) void;
+
+pub extern fn LLVMModuleFlagEntriesGetFlagBehavior(
+  Entries: *LLVMModuleFlagEntry,
+  Index: c_uint,
+) LLVMModuleFlagBehavior;
+
+pub extern fn LLVMModuleFlagEntriesGetKey(
+  Entries: *LLVMModuleFlagEntry,
+  Index: c_uint,
+  Len: *c_int,
+) [*]const char;
+
+pub extern fn LLVMModuleFlagEntriesGetMetadata(
+  Entries: *LLVMModuleFlagEntry,
+  Index: c_uint,
+) LLVMMetadataRef;
+
+pub extern fn LLVMGetModuleFlag(
+  M: LLVMModuleRef,
+  Key: [*]const char,
+  KeyLen: c_int,
+) LLVMMetadataRef;
+
+pub extern fn LLVMAddModuleFlag(
+  M: LLVMModuleRef,
+  Behavior: LLVMModuleFlagBehavior,
+  Key: [*]const char,
+  KeyLen: c_int,
+  Val: LLVMMetadataRef,
+) void;
+
 pub extern fn LLVMDumpModule(M: LLVMModuleRef) void;
+
 pub extern fn LLVMPrintModuleToFile(
   M: LLVMModuleRef,
   Filename: [*]const char,
   ErrorMessage: *[*]char,
 ) LLVMBool;
+
 pub extern fn LLVMPrintModuleToString(M: LLVMModuleRef) [*]char;
-pub extern fn LLVMDisposeMessage(Message: [*]char) void;
 
-pub extern fn LLVMInt1TypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMInt8TypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMInt16TypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMInt32TypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMInt64TypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMInt128TypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMIntTypeInContext(C: LLVMContextRef, NumBits: u32) LLVMTypeRef;
-pub extern fn LLVMFloatTypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMDoubleTypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMVoidTypeInContext(C: LLVMContextRef) LLVMTypeRef;
-pub extern fn LLVMPointerTypeInContext(C: LLVMContextRef, AddressSpace: u32) LLVMTypeRef;
-pub extern fn LLVMFunctionType(
-  ReturnType: LLVMTypeRef,
-  ParamTypes: *LLVMTypeRef,
-  ParamCount: u32,
-  IsVarArg: LLVMBool,
-) LLVMTypeRef;
-pub extern fn LLVMStructTypeInContext(
-  C: LLVMContextRef,
-  ElementTypes: *LLVMTypeRef,
-  ElementCount: u32,
-  Packed: LLVMBool,
-) LLVMTypeRef;
-pub extern fn LLVMStructCreateNamed(C: LLVMContextRef, Name: [*]const char) LLVMTypeRef;
-pub extern fn LLVMArrayType2(ElementType: LLVMTypeRef, ElementCount: u64) LLVMTypeRef;
-pub extern fn LLVMVectorType(ElementType: LLVMTypeRef, ElementCount: u32) LLVMTypeRef;
-pub extern fn LLVMGetTypeKind(Ty: LLVMTypeRef) LLVMTypeKind;
-pub extern fn LLVMTypeOf(Val: LLVMValueRef) LLVMTypeRef;
-pub extern fn LLVMIsFunctionVarArg(FunctionTy: LLVMTypeRef) LLVMBool;
-pub extern fn LLVMGetReturnType(FunctionTy: LLVMTypeRef) LLVMTypeRef;
-pub extern fn LLVMCountParamTypes(FunctionTy: LLVMTypeRef) u32;
-pub extern fn LLVMGetParamTypes(FunctionTy: LLVMTypeRef, Dest: *LLVMTypeRef) void;
+pub extern fn LLVMGetModuleInlineAsm(M: LLVMModuleRef, Len: *c_int) [*]const char;
 
-pub extern fn LLVMConstInt(IntTy: LLVMTypeRef, N: u64, SignExtend: LLVMBool) LLVMValueRef;
-pub extern fn LLVMConstReal(RealTy: LLVMTypeRef, N: f64) LLVMValueRef;
-pub extern fn LLVMConstRealGetDouble(ConstantVal: LLVMValueRef, losesInfo: *LLVMBool) f64;
-pub extern fn LLVMConstIntGetZExtValue(ConstantVal: LLVMValueRef) u64;
-pub extern fn LLVMConstNull(Ty: LLVMTypeRef) LLVMValueRef;
-pub extern fn LLVMConstStringInContext2(
-  C: LLVMContextRef,
-  Str: [*]const char,
-  Length: usize,
-  DontNullTerminate: LLVMBool,
+pub extern fn LLVMSetModuleInlineAsm2(M: LLVMModuleRef, Asm: [*]const char, Len: c_int) void;
+
+pub extern fn LLVMAppendModuleInlineAsm(M: LLVMModuleRef, Asm: [*]const char, Len: c_int) void;
+
+pub extern fn LLVMGetInlineAsm(
+  Ty: LLVMTypeRef,
+  AsmString: [*]const char,
+  AsmStringSize: c_int,
+  Constraints: [*]const char,
+  ConstraintsSize: c_int,
+  HasSideEffects: LLVMBool,
+  IsAlignStack: LLVMBool,
+  Dialect: LLVMInlineAsmDialect,
+  CanThrow: LLVMBool,
 ) LLVMValueRef;
-pub extern fn LLVMGetUndef(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMGetInlineAsmAsmString(InlineAsmVal: LLVMValueRef, Len: *c_int) [*]const char;
+
+pub extern fn LLVMGetInlineAsmConstraintString(
+  InlineAsmVal: LLVMValueRef,
+  Len: *c_int,
+) [*]const char;
+
+pub extern fn LLVMGetInlineAsmDialect(InlineAsmVal: LLVMValueRef) LLVMInlineAsmDialect;
+
+pub extern fn LLVMGetInlineAsmFunctionType(InlineAsmVal: LLVMValueRef) LLVMTypeRef;
+
+pub extern fn LLVMGetInlineAsmHasSideEffects(InlineAsmVal: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetInlineAsmNeedsAlignedStack(InlineAsmVal: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetInlineAsmCanUnwind(InlineAsmVal: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetModuleContext(M: LLVMModuleRef) LLVMContextRef;
+
+pub extern fn LLVMGetTypeByName(M: LLVMModuleRef, Name: [*]const char) LLVMTypeRef;
+
+pub extern fn LLVMGetFirstNamedMetadata(M: LLVMModuleRef) LLVMNamedMDNodeRef;
+
+pub extern fn LLVMGetLastNamedMetadata(M: LLVMModuleRef) LLVMNamedMDNodeRef;
+
+pub extern fn LLVMGetNextNamedMetadata(NamedMDNode: LLVMNamedMDNodeRef) LLVMNamedMDNodeRef;
+
+pub extern fn LLVMGetPreviousNamedMetadata(NamedMDNode: LLVMNamedMDNodeRef) LLVMNamedMDNodeRef;
+
+pub extern fn LLVMGetNamedMetadata(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  NameLen: c_int,
+) LLVMNamedMDNodeRef;
+
+pub extern fn LLVMGetOrInsertNamedMetadata(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  NameLen: c_int,
+) LLVMNamedMDNodeRef;
+
+pub extern fn LLVMGetNamedMetadataName(NamedMD: LLVMNamedMDNodeRef, NameLen: *c_int) [*]const char;
+
+pub extern fn LLVMGetNamedMetadataNumOperands(M: LLVMModuleRef, Name: [*]const char) c_uint;
+
+pub extern fn LLVMGetNamedMetadataOperands(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  Dest: *LLVMValueRef,
+) void;
+
+pub extern fn LLVMAddNamedMetadataOperand(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  Val: LLVMValueRef,
+) void;
+
+pub extern fn LLVMGetDebugLocDirectory(Val: LLVMValueRef, Length: *c_uint) [*]const char;
+
+pub extern fn LLVMGetDebugLocFilename(Val: LLVMValueRef, Length: *c_uint) [*]const char;
+
+pub extern fn LLVMGetDebugLocLine(Val: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetDebugLocColumn(Val: LLVMValueRef) c_uint;
 
 pub extern fn LLVMAddFunction(
   M: LLVMModuleRef,
   Name: [*]const char,
   FunctionTy: LLVMTypeRef,
 ) LLVMValueRef;
-pub extern fn LLVMGetNamedFunction(M: LLVMModuleRef, Name: [*]const char) LLVMValueRef;
+
 pub extern fn LLVMGetOrInsertFunction(
   M: LLVMModuleRef,
   Name: [*]const char,
-  NameLen: usize,
+  NameLen: c_int,
   FunctionTy: LLVMTypeRef,
 ) LLVMValueRef;
-pub extern fn LLVMCountParams(Fn: LLVMValueRef) u32;
-pub extern fn LLVMGetParam(Fn: LLVMValueRef, Index: u32) LLVMValueRef;
+
+pub extern fn LLVMGetNamedFunction(M: LLVMModuleRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMGetNamedFunctionWithLength(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  Length: c_int,
+) LLVMValueRef;
+
+pub extern fn LLVMGetFirstFunction(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetLastFunction(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetNextFunction(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetPreviousFunction(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMSetModuleInlineAsm(M: LLVMModuleRef, Asm: [*]const char) void;
+
+pub extern fn LLVMGetTypeKind(Ty: LLVMTypeRef) LLVMTypeKind;
+
+pub extern fn LLVMTypeIsSized(Ty: LLVMTypeRef) LLVMBool;
+
+pub extern fn LLVMGetTypeContext(Ty: LLVMTypeRef) LLVMContextRef;
+
+pub extern fn LLVMDumpType(Val: LLVMTypeRef) void;
+
+pub extern fn LLVMPrintTypeToString(Val: LLVMTypeRef) [*]char;
+
+pub extern fn LLVMInt1TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMInt8TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMInt16TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMInt32TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMInt64TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMInt128TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMIntTypeInContext(C: LLVMContextRef, NumBits: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMInt1Type() LLVMTypeRef;
+
+pub extern fn LLVMInt8Type() LLVMTypeRef;
+
+pub extern fn LLVMInt16Type() LLVMTypeRef;
+
+pub extern fn LLVMInt32Type() LLVMTypeRef;
+
+pub extern fn LLVMInt64Type() LLVMTypeRef;
+
+pub extern fn LLVMInt128Type() LLVMTypeRef;
+
+pub extern fn LLVMIntType(NumBits: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMGetIntTypeWidth(IntegerTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMHalfTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMBFloatTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMFloatTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMDoubleTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMX86FP80TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMFP128TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMPPCFP128TypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMHalfType() LLVMTypeRef;
+
+pub extern fn LLVMBFloatType() LLVMTypeRef;
+
+pub extern fn LLVMFloatType() LLVMTypeRef;
+
+pub extern fn LLVMDoubleType() LLVMTypeRef;
+
+pub extern fn LLVMX86FP80Type() LLVMTypeRef;
+
+pub extern fn LLVMFP128Type() LLVMTypeRef;
+
+pub extern fn LLVMPPCFP128Type() LLVMTypeRef;
+
+pub extern fn LLVMFunctionType(
+  ReturnType: LLVMTypeRef,
+  ParamTypes: *LLVMTypeRef,
+  ParamCount: c_uint,
+  IsVarArg: LLVMBool,
+) LLVMTypeRef;
+
+pub extern fn LLVMIsFunctionVarArg(FunctionTy: LLVMTypeRef) LLVMBool;
+
+pub extern fn LLVMGetReturnType(FunctionTy: LLVMTypeRef) LLVMTypeRef;
+
+pub extern fn LLVMCountParamTypes(FunctionTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMGetParamTypes(FunctionTy: LLVMTypeRef, Dest: *LLVMTypeRef) void;
+
+pub extern fn LLVMStructTypeInContext(
+  C: LLVMContextRef,
+  ElementTypes: *LLVMTypeRef,
+  ElementCount: c_uint,
+  Packed: LLVMBool,
+) LLVMTypeRef;
+
+pub extern fn LLVMStructType(
+  ElementTypes: *LLVMTypeRef,
+  ElementCount: c_uint,
+  Packed: LLVMBool,
+) LLVMTypeRef;
+
+pub extern fn LLVMStructCreateNamed(C: LLVMContextRef, Name: [*]const char) LLVMTypeRef;
+
+pub extern fn LLVMGetStructName(Ty: LLVMTypeRef) [*]const char;
+
+pub extern fn LLVMStructSetBody(
+  StructTy: LLVMTypeRef,
+  ElementTypes: *LLVMTypeRef,
+  ElementCount: c_uint,
+  Packed: LLVMBool,
+) void;
+
+pub extern fn LLVMCountStructElementTypes(StructTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMGetStructElementTypes(StructTy: LLVMTypeRef, Dest: *LLVMTypeRef) void;
+
+pub extern fn LLVMStructGetTypeAtIndex(StructTy: LLVMTypeRef, i: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMIsPackedStruct(StructTy: LLVMTypeRef) LLVMBool;
+
+pub extern fn LLVMIsOpaqueStruct(StructTy: LLVMTypeRef) LLVMBool;
+
+pub extern fn LLVMIsLiteralStruct(StructTy: LLVMTypeRef) LLVMBool;
+
+pub extern fn LLVMGetElementType(Ty: LLVMTypeRef) LLVMTypeRef;
+
+pub extern fn LLVMGetSubtypes(Tp: LLVMTypeRef, Arr: *LLVMTypeRef) void;
+
+pub extern fn LLVMGetNumContainedTypes(Tp: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMArrayType(ElementType: LLVMTypeRef, ElementCount: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMArrayType2(ElementType: LLVMTypeRef, ElementCount: u64) LLVMTypeRef;
+
+pub extern fn LLVMGetArrayLength(ArrayTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMGetArrayLength2(ArrayTy: LLVMTypeRef) u64;
+
+pub extern fn LLVMPointerType(ElementType: LLVMTypeRef, AddressSpace: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMPointerTypeIsOpaque(Ty: LLVMTypeRef) LLVMBool;
+
+pub extern fn LLVMPointerTypeInContext(C: LLVMContextRef, AddressSpace: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMGetPointerAddressSpace(PointerTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMVectorType(ElementType: LLVMTypeRef, ElementCount: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMScalableVectorType(ElementType: LLVMTypeRef, ElementCount: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMGetVectorSize(VectorTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMGetConstantPtrAuthPointer(PtrAuth: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetConstantPtrAuthKey(PtrAuth: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetConstantPtrAuthDiscriminator(PtrAuth: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetConstantPtrAuthAddrDiscriminator(PtrAuth: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMVoidTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMLabelTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMX86AMXTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMTokenTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMMetadataTypeInContext(C: LLVMContextRef) LLVMTypeRef;
+
+pub extern fn LLVMVoidType() LLVMTypeRef;
+
+pub extern fn LLVMLabelType() LLVMTypeRef;
+
+pub extern fn LLVMX86AMXType() LLVMTypeRef;
+
+pub extern fn LLVMTargetExtTypeInContext(
+  C: LLVMContextRef,
+  Name: [*]const char,
+  TypeParams: *LLVMTypeRef,
+  TypeParamCount: c_uint,
+  IntParams: *c_uint,
+  IntParamCount: c_uint,
+) LLVMTypeRef;
+
+pub extern fn LLVMGetTargetExtTypeName(TargetExtTy: LLVMTypeRef) [*]const char;
+
+pub extern fn LLVMGetTargetExtTypeNumTypeParams(TargetExtTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMGetTargetExtTypeTypeParam(TargetExtTy: LLVMTypeRef, Idx: c_uint) LLVMTypeRef;
+
+pub extern fn LLVMGetTargetExtTypeNumIntParams(TargetExtTy: LLVMTypeRef) c_uint;
+
+pub extern fn LLVMGetTargetExtTypeIntParam(TargetExtTy: LLVMTypeRef, Idx: c_uint) c_uint;
+
+pub extern fn LLVMTypeOf(Val: LLVMValueRef) LLVMTypeRef;
+
+pub extern fn LLVMGetValueKind(Val: LLVMValueRef) LLVMValueKind;
+
+pub extern fn LLVMGetValueName2(Val: LLVMValueRef, Length: *c_int) [*]const char;
+
+pub extern fn LLVMSetValueName2(Val: LLVMValueRef, Name: [*]const char, NameLen: c_int) void;
+
+pub extern fn LLVMDumpValue(Val: LLVMValueRef) void;
+
+pub extern fn LLVMPrintValueToString(Val: LLVMValueRef) [*]char;
+
+pub extern fn LLVMGetValueContext(Val: LLVMValueRef) LLVMContextRef;
+
+pub extern fn LLVMPrintDbgRecordToString(Record: LLVMDbgRecordRef) [*]char;
+
+pub extern fn LLVMReplaceAllUsesWith(OldVal: LLVMValueRef, NewVal: LLVMValueRef) void;
+
+pub extern fn LLVMIsConstant(Val: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMIsUndef(Val: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMIsPoison(Val: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMIsAArgument(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsABasicBlock(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAInlineAsm(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAUser(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstant(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsABlockAddress(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantAggregateZero(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantArray(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantDataSequential(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantDataArray(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantDataVector(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantExpr(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantFP(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantInt(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantPointerNull(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantStruct(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantTokenNone(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantVector(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAConstantPtrAuth(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAGlobalValue(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAGlobalAlias(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAGlobalObject(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFunction(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAGlobalVariable(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAGlobalIFunc(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAUndefValue(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAPoisonValue(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAInstruction(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAUnaryOperator(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsABinaryOperator(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACallInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAIntrinsicInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsADbgInfoIntrinsic(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsADbgVariableIntrinsic(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsADbgDeclareInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsADbgLabelInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAMemIntrinsic(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAMemCpyInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAMemMoveInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAMemSetInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACmpInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFCmpInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAICmpInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAExtractElementInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAGetElementPtrInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAInsertElementInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAInsertValueInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsALandingPadInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAPHINode(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsASelectInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAShuffleVectorInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAStoreInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsABranchInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAIndirectBrInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAInvokeInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAReturnInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsASwitchInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAUnreachableInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAResumeInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACleanupReturnInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACatchReturnInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACatchSwitchInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACallBrInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFuncletPadInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACatchPadInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACleanupPadInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAUnaryInstruction(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAAllocaInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsACastInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAAddrSpaceCastInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsABitCastInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFPExtInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFPToSIInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFPToUIInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFPTruncInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAIntToPtrInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAPtrToIntInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsASExtInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsASIToFPInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsATruncInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAUIToFPInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAZExtInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAExtractValueInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsALoadInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAVAArgInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFreezeInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAAtomicCmpXchgInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAAtomicRMWInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAFenceInst(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAMDNode(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAValueAsMetadata(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsAMDString(Val: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetValueName(Val: LLVMValueRef) [*]const char;
+
+pub extern fn LLVMSetValueName(Val: LLVMValueRef, Name: [*]const char) void;
+
+pub extern fn LLVMGetFirstUse(Val: LLVMValueRef) LLVMUseRef;
+
+pub extern fn LLVMGetNextUse(U: LLVMUseRef) LLVMUseRef;
+
+pub extern fn LLVMGetUser(U: LLVMUseRef) LLVMValueRef;
+
+pub extern fn LLVMGetUsedValue(U: LLVMUseRef) LLVMValueRef;
+
+pub extern fn LLVMGetOperand(Val: LLVMValueRef, Index: c_uint) LLVMValueRef;
+
+pub extern fn LLVMGetOperandUse(Val: LLVMValueRef, Index: c_uint) LLVMUseRef;
+
+pub extern fn LLVMSetOperand(User: LLVMValueRef, Index: c_uint, Val: LLVMValueRef) void;
+
+pub extern fn LLVMGetNumOperands(Val: LLVMValueRef) c_int;
+
+pub extern fn LLVMConstNull(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstAllOnes(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMGetUndef(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMGetPoison(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMIsNull(Val: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMConstPointerNull(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstInt(IntTy: LLVMTypeRef, N: c_ulonglong, SignExtend: LLVMBool) LLVMValueRef;
+
+pub extern fn LLVMConstIntOfArbitraryPrecision(
+  IntTy: LLVMTypeRef,
+  NumWords: c_uint,
+  Words: [*]u64,
+) LLVMValueRef;
+
+pub extern fn LLVMConstIntOfString(IntTy: LLVMTypeRef, Text: [*]const char, Radix: u8) LLVMValueRef;
+
+pub extern fn LLVMConstIntOfStringAndSize(
+  IntTy: LLVMTypeRef,
+  Text: [*]const char,
+  SLen: c_uint,
+  Radix: u8,
+) LLVMValueRef;
+
+pub extern fn LLVMConstReal(RealTy: LLVMTypeRef, N: f64) LLVMValueRef;
+
+pub extern fn LLVMConstRealOfString(RealTy: LLVMTypeRef, Text: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMConstRealOfStringAndSize(
+  RealTy: LLVMTypeRef,
+  Text: [*]const char,
+  SLen: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMConstFPFromBits(Ty: LLVMTypeRef, N: [*]u64) LLVMValueRef;
+
+pub extern fn LLVMConstIntGetZExtValue(ConstantVal: LLVMValueRef) c_ulonglong;
+
+pub extern fn LLVMConstIntGetSExtValue(ConstantVal: LLVMValueRef) c_longlong;
+
+pub extern fn LLVMConstRealGetDouble(ConstantVal: LLVMValueRef, losesInfo: *LLVMBool) f64;
+
+pub extern fn LLVMConstStringInContext(
+  C: LLVMContextRef,
+  Str: [*]const char,
+  Length: c_uint,
+  DontNullTerminate: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMConstStringInContext2(
+  C: LLVMContextRef,
+  Str: [*]const char,
+  Length: c_int,
+  DontNullTerminate: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMConstString(
+  Str: [*]const char,
+  Length: c_uint,
+  DontNullTerminate: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMIsConstantString(c: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetAsString(c: LLVMValueRef, Length: *c_int) [*]const char;
+
+pub extern fn LLVMGetRawDataValues(c: LLVMValueRef, SizeInBytes: *c_int) [*]const char;
+
+pub extern fn LLVMConstStructInContext(
+  C: LLVMContextRef,
+  ConstantVals: *LLVMValueRef,
+  Count: c_uint,
+  Packed: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMConstStruct(
+  ConstantVals: *LLVMValueRef,
+  Count: c_uint,
+  Packed: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMConstArray(
+  ElementTy: LLVMTypeRef,
+  ConstantVals: *LLVMValueRef,
+  Length: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMConstArray2(
+  ElementTy: LLVMTypeRef,
+  ConstantVals: *LLVMValueRef,
+  Length: u64,
+) LLVMValueRef;
+
+pub extern fn LLVMConstDataArray(
+  ElementTy: LLVMTypeRef,
+  Data: [*]const char,
+  SizeInBytes: c_int,
+) LLVMValueRef;
+
+pub extern fn LLVMConstNamedStruct(
+  StructTy: LLVMTypeRef,
+  ConstantVals: *LLVMValueRef,
+  Count: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMGetAggregateElement(C: LLVMValueRef, Idx: c_uint) LLVMValueRef;
+
+pub extern fn LLVMGetElementAsConstant(C: LLVMValueRef, idx: c_uint) LLVMValueRef;
+
+pub extern fn LLVMConstVector(ScalarConstantVals: *LLVMValueRef, Size: c_uint) LLVMValueRef;
+
+pub extern fn LLVMConstantPtrAuth(
+  Ptr: LLVMValueRef,
+  Key: LLVMValueRef,
+  Disc: LLVMValueRef,
+  AddrDisc: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMGetConstOpcode(ConstantVal: LLVMValueRef) LLVMOpcode;
+
+pub extern fn LLVMAlignOf(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMSizeOf(Ty: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstNeg(ConstantVal: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNSWNeg(ConstantVal: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNUWNeg(ConstantVal: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNot(ConstantVal: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstAdd(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNSWAdd(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNUWAdd(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstSub(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNSWSub(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstNUWSub(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstXor(LHSConstant: LLVMValueRef, RHSConstant: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMConstGEP2(
+  Ty: LLVMTypeRef,
+  ConstantVal: LLVMValueRef,
+  ConstantIndices: *LLVMValueRef,
+  NumIndices: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMConstInBoundsGEP2(
+  Ty: LLVMTypeRef,
+  ConstantVal: LLVMValueRef,
+  ConstantIndices: *LLVMValueRef,
+  NumIndices: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMConstGEPWithNoWrapFlags(
+  Ty: LLVMTypeRef,
+  ConstantVal: LLVMValueRef,
+  ConstantIndices: *LLVMValueRef,
+  NumIndices: c_uint,
+  NoWrapFlags: LLVMGEPNoWrapFlags,
+) LLVMValueRef;
+
+pub extern fn LLVMConstTrunc(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstPtrToInt(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstIntToPtr(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstBitCast(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstAddrSpaceCast(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstTruncOrBitCast(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstPointerCast(ConstantVal: LLVMValueRef, ToType: LLVMTypeRef) LLVMValueRef;
+
+pub extern fn LLVMConstExtractElement(
+  VectorConstant: LLVMValueRef,
+  IndexConstant: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMConstInsertElement(
+  VectorConstant: LLVMValueRef,
+  ElementValueConstant: LLVMValueRef,
+  IndexConstant: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMConstShuffleVector(
+  VectorAConstant: LLVMValueRef,
+  VectorBConstant: LLVMValueRef,
+  MaskConstant: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMBlockAddress(F: LLVMValueRef, BB: LLVMBasicBlockRef) LLVMValueRef;
+
+pub extern fn LLVMGetBlockAddressFunction(BlockAddr: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetBlockAddressBasicBlock(BlockAddr: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMConstInlineAsm(
+  Ty: LLVMTypeRef,
+  AsmString: [*]const char,
+  Constraints: [*]const char,
+  HasSideEffects: LLVMBool,
+  IsAlignStack: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMGetGlobalParent(Global: LLVMValueRef) LLVMModuleRef;
+
+pub extern fn LLVMIsDeclaration(Global: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetLinkage(Global: LLVMValueRef) LLVMLinkage;
+
+pub extern fn LLVMSetLinkage(Global: LLVMValueRef, Linkage: LLVMLinkage) void;
+
+pub extern fn LLVMGetSection(Global: LLVMValueRef) [*]const char;
+
+pub extern fn LLVMSetSection(Global: LLVMValueRef, Section: [*]const char) void;
+
+pub extern fn LLVMGetVisibility(Global: LLVMValueRef) LLVMVisibility;
+
+pub extern fn LLVMSetVisibility(Global: LLVMValueRef, Viz: LLVMVisibility) void;
+
+pub extern fn LLVMGetDLLStorageClass(Global: LLVMValueRef) LLVMDLLStorageClass;
+
+pub extern fn LLVMSetDLLStorageClass(Global: LLVMValueRef, Class: LLVMDLLStorageClass) void;
+
+pub extern fn LLVMGetUnnamedAddress(Global: LLVMValueRef) LLVMUnnamedAddr;
+
+pub extern fn LLVMSetUnnamedAddress(Global: LLVMValueRef, UnnamedAddr: LLVMUnnamedAddr) void;
+
+pub extern fn LLVMGlobalGetValueType(Global: LLVMValueRef) LLVMTypeRef;
+
+pub extern fn LLVMHasUnnamedAddr(Global: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetUnnamedAddr(Global: LLVMValueRef, HasUnnamedAddr: LLVMBool) void;
+
+pub extern fn LLVMGetAlignment(V: LLVMValueRef) c_uint;
+
+pub extern fn LLVMSetAlignment(V: LLVMValueRef, Bytes: c_uint) void;
+
+pub extern fn LLVMGlobalSetMetadata(Global: LLVMValueRef, Kind: c_uint, MD: LLVMMetadataRef) void;
+
+pub extern fn LLVMGlobalAddMetadata(Global: LLVMValueRef, Kind: c_uint, MD: LLVMMetadataRef) void;
+
+pub extern fn LLVMGlobalEraseMetadata(Global: LLVMValueRef, Kind: c_uint) void;
+
+pub extern fn LLVMGlobalClearMetadata(Global: LLVMValueRef) void;
+
+pub extern fn LLVMGlobalAddDebugInfo(Global: LLVMValueRef, GVE: LLVMMetadataRef) void;
+
+pub extern fn LLVMGlobalCopyAllMetadata(
+  Value: LLVMValueRef,
+  NumEntries: *c_int,
+) *LLVMValueMetadataEntry;
+
+pub extern fn LLVMDisposeValueMetadataEntries(Entries: *LLVMValueMetadataEntry) void;
+
+pub extern fn LLVMValueMetadataEntriesGetKind(
+  Entries: *LLVMValueMetadataEntry,
+  Index: c_uint,
+) c_uint;
+
+pub extern fn LLVMValueMetadataEntriesGetMetadata(
+  Entries: *LLVMValueMetadataEntry,
+  Index: c_uint,
+) LLVMMetadataRef;
 
 pub extern fn LLVMAddGlobal(M: LLVMModuleRef, Ty: LLVMTypeRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMAddGlobalInAddressSpace(
+  M: LLVMModuleRef,
+  Ty: LLVMTypeRef,
+  Name: [*]const char,
+  AddressSpace: c_uint,
+) LLVMValueRef;
+
 pub extern fn LLVMGetNamedGlobal(M: LLVMModuleRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMGetNamedGlobalWithLength(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  Length: c_int,
+) LLVMValueRef;
+
+pub extern fn LLVMGetFirstGlobal(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetLastGlobal(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetNextGlobal(GlobalVar: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetPreviousGlobal(GlobalVar: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMDeleteGlobal(GlobalVar: LLVMValueRef) void;
+
 pub extern fn LLVMGetInitializer(GlobalVar: LLVMValueRef) LLVMValueRef;
+
 pub extern fn LLVMSetInitializer(GlobalVar: LLVMValueRef, ConstantVal: LLVMValueRef) void;
-pub extern fn LLVMSetGlobalConstant(GlobalVar: LLVMValueRef, IsConstant: LLVMBool) void;
+
+pub extern fn LLVMIsThreadLocal(GlobalVar: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetThreadLocal(GlobalVar: LLVMValueRef, IsThreadLocal: LLVMBool) void;
+
 pub extern fn LLVMIsGlobalConstant(GlobalVar: LLVMValueRef) LLVMBool;
-pub extern fn LLVMSetLinkage(Global: LLVMValueRef, Linkage: LLVMLinkage) void;
-pub extern fn LLVMSetVisibility(Global: LLVMValueRef, Viz: LLVMVisibility) void;
+
+pub extern fn LLVMSetGlobalConstant(GlobalVar: LLVMValueRef, IsConstant: LLVMBool) void;
+
+pub extern fn LLVMGetThreadLocalMode(GlobalVar: LLVMValueRef) LLVMThreadLocalMode;
+
+pub extern fn LLVMSetThreadLocalMode(GlobalVar: LLVMValueRef, Mode: LLVMThreadLocalMode) void;
+
+pub extern fn LLVMIsExternallyInitialized(GlobalVar: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetExternallyInitialized(GlobalVar: LLVMValueRef, IsExtInit: LLVMBool) void;
+
+pub extern fn LLVMAddAlias2(
+  M: LLVMModuleRef,
+  ValueTy: LLVMTypeRef,
+  AddrSpace: c_uint,
+  Aliasee: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMGetNamedGlobalAlias(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  NameLen: c_int,
+) LLVMValueRef;
+
+pub extern fn LLVMGetFirstGlobalAlias(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetLastGlobalAlias(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetNextGlobalAlias(GA: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetPreviousGlobalAlias(GA: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMAliasGetAliasee(Alias: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMAliasSetAliasee(Alias: LLVMValueRef, Aliasee: LLVMValueRef) void;
+
+pub extern fn LLVMDeleteFunction(Fn: LLVMValueRef) void;
+
+pub extern fn LLVMHasPersonalityFn(Fn: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetPersonalityFn(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMSetPersonalityFn(Fn: LLVMValueRef, PersonalityFn: LLVMValueRef) void;
+
+pub extern fn LLVMLookupIntrinsicID(Name: [*]const char, NameLen: c_int) c_uint;
+
+pub extern fn LLVMGetIntrinsicID(Fn: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetIntrinsicDeclaration(
+  Mod: LLVMModuleRef,
+  ID: c_uint,
+  ParamTypes: *LLVMTypeRef,
+  ParamCount: c_int,
+) LLVMValueRef;
+
+pub extern fn LLVMIntrinsicGetType(
+  Ctx: LLVMContextRef,
+  ID: c_uint,
+  ParamTypes: *LLVMTypeRef,
+  ParamCount: c_int,
+) LLVMTypeRef;
+
+pub extern fn LLVMIntrinsicGetName(ID: c_uint, NameLength: *c_int) [*]const char;
+
+pub extern fn LLVMIntrinsicCopyOverloadedName(
+  ID: c_uint,
+  ParamTypes: *LLVMTypeRef,
+  ParamCount: c_int,
+  NameLength: *c_int,
+) [*]char;
+
+pub extern fn LLVMIntrinsicCopyOverloadedName2(
+  Mod: LLVMModuleRef,
+  ID: c_uint,
+  ParamTypes: *LLVMTypeRef,
+  ParamCount: c_int,
+  NameLength: *c_int,
+) [*]char;
+
+pub extern fn LLVMIntrinsicIsOverloaded(ID: c_uint) LLVMBool;
+
+pub extern fn LLVMGetFunctionCallConv(Fn: LLVMValueRef) c_uint;
+
+pub extern fn LLVMSetFunctionCallConv(Fn: LLVMValueRef, CC: c_uint) void;
+
+pub extern fn LLVMGetGC(Fn: LLVMValueRef) [*]const char;
+
+pub extern fn LLVMSetGC(Fn: LLVMValueRef, Name: [*]const char) void;
+
+pub extern fn LLVMGetPrefixData(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMHasPrefixData(Fn: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetPrefixData(Fn: LLVMValueRef, prefixData: LLVMValueRef) void;
+
+pub extern fn LLVMGetPrologueData(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMHasPrologueData(Fn: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetPrologueData(Fn: LLVMValueRef, prologueData: LLVMValueRef) void;
+
+pub extern fn LLVMAddAttributeAtIndex(
+  F: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  A: LLVMAttributeRef,
+) void;
+
+pub extern fn LLVMGetAttributeCountAtIndex(F: LLVMValueRef, Idx: LLVMAttributeIndex) c_uint;
+
+pub extern fn LLVMGetAttributesAtIndex(
+  F: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  Attrs: *LLVMAttributeRef,
+) void;
+
+pub extern fn LLVMGetEnumAttributeAtIndex(
+  F: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  KindID: c_uint,
+) LLVMAttributeRef;
+
+pub extern fn LLVMGetStringAttributeAtIndex(
+  F: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  K: [*]const char,
+  KLen: c_uint,
+) LLVMAttributeRef;
+
+pub extern fn LLVMRemoveEnumAttributeAtIndex(
+  F: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  KindID: c_uint,
+) void;
+
+pub extern fn LLVMRemoveStringAttributeAtIndex(
+  F: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  K: [*]const char,
+  KLen: c_uint,
+) void;
+
+pub extern fn LLVMAddTargetDependentFunctionAttr(
+  Fn: LLVMValueRef,
+  A: [*]const char,
+  V: [*]const char,
+) void;
+
+pub extern fn LLVMCountParams(Fn: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetParams(Fn: LLVMValueRef, Params: *LLVMValueRef) void;
+
+pub extern fn LLVMGetParam(Fn: LLVMValueRef, Index: c_uint) LLVMValueRef;
+
+pub extern fn LLVMGetParamParent(Inst: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetFirstParam(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetLastParam(Fn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetNextParam(Arg: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetPreviousParam(Arg: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMSetParamAlignment(Arg: LLVMValueRef, Align: c_uint) void;
+
+pub extern fn LLVMAddGlobalIFunc(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  NameLen: c_int,
+  Ty: LLVMTypeRef,
+  AddrSpace: c_uint,
+  Resolver: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMGetNamedGlobalIFunc(
+  M: LLVMModuleRef,
+  Name: [*]const char,
+  NameLen: c_int,
+) LLVMValueRef;
+
+pub extern fn LLVMGetFirstGlobalIFunc(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetLastGlobalIFunc(M: LLVMModuleRef) LLVMValueRef;
+
+pub extern fn LLVMGetNextGlobalIFunc(IFunc: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetPreviousGlobalIFunc(IFunc: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetGlobalIFuncResolver(IFunc: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMSetGlobalIFuncResolver(IFunc: LLVMValueRef, Resolver: LLVMValueRef) void;
+
+pub extern fn LLVMEraseGlobalIFunc(IFunc: LLVMValueRef) void;
+
+pub extern fn LLVMRemoveGlobalIFunc(IFunc: LLVMValueRef) void;
+
+pub extern fn LLVMMDStringInContext2(
+  C: LLVMContextRef,
+  Str: [*]const char,
+  SLen: c_int,
+) LLVMMetadataRef;
+
+pub extern fn LLVMMDNodeInContext2(
+  C: LLVMContextRef,
+  MDs: *LLVMMetadataRef,
+  Count: c_int,
+) LLVMMetadataRef;
+
+pub extern fn LLVMMetadataAsValue(C: LLVMContextRef, MD: LLVMMetadataRef) LLVMValueRef;
+
+pub extern fn LLVMValueAsMetadata(Val: LLVMValueRef) LLVMMetadataRef;
+
+pub extern fn LLVMGetMDString(V: LLVMValueRef, Length: *c_uint) [*]const char;
+
+pub extern fn LLVMGetMDNodeNumOperands(V: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetMDNodeOperands(V: LLVMValueRef, Dest: *LLVMValueRef) void;
+
+pub extern fn LLVMReplaceMDNodeOperandWith(
+  V: LLVMValueRef,
+  Index: c_uint,
+  Replacement: LLVMMetadataRef,
+) void;
+
+pub extern fn LLVMMDStringInContext(
+  C: LLVMContextRef,
+  Str: [*]const char,
+  SLen: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMMDString(Str: [*]const char, SLen: c_uint) LLVMValueRef;
+
+pub extern fn LLVMMDNodeInContext(
+  C: LLVMContextRef,
+  Vals: *LLVMValueRef,
+  Count: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMMDNode(Vals: *LLVMValueRef, Count: c_uint) LLVMValueRef;
+
+pub extern fn LLVMCreateOperandBundle(
+  Tag: [*]const char,
+  TagLen: c_int,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+) LLVMOperandBundleRef;
+
+pub extern fn LLVMDisposeOperandBundle(Bundle: LLVMOperandBundleRef) void;
+
+pub extern fn LLVMGetOperandBundleTag(Bundle: LLVMOperandBundleRef, Len: *c_int) [*]const char;
+
+pub extern fn LLVMGetNumOperandBundleArgs(Bundle: LLVMOperandBundleRef) c_uint;
+
+pub extern fn LLVMGetOperandBundleArgAtIndex(
+  Bundle: LLVMOperandBundleRef,
+  Index: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMBasicBlockAsValue(BB: LLVMBasicBlockRef) LLVMValueRef;
+
+pub extern fn LLVMValueIsBasicBlock(Val: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMValueAsBasicBlock(Val: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetBasicBlockName(BB: LLVMBasicBlockRef) [*]const char;
+
+pub extern fn LLVMGetBasicBlockParent(BB: LLVMBasicBlockRef) LLVMValueRef;
+
+pub extern fn LLVMGetBasicBlockTerminator(BB: LLVMBasicBlockRef) LLVMValueRef;
+
+pub extern fn LLVMCountBasicBlocks(Fn: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetBasicBlocks(Fn: LLVMValueRef, BasicBlocks: *LLVMBasicBlockRef) void;
+
+pub extern fn LLVMGetFirstBasicBlock(Fn: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetLastBasicBlock(Fn: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetNextBasicBlock(BB: LLVMBasicBlockRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetPreviousBasicBlock(BB: LLVMBasicBlockRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetEntryBasicBlock(Fn: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMInsertExistingBasicBlockAfterInsertBlock(
+  Builder: LLVMBuilderRef,
+  BB: LLVMBasicBlockRef,
+) void;
+
+pub extern fn LLVMAppendExistingBasicBlock(Fn: LLVMValueRef, BB: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMCreateBasicBlockInContext(
+  C: LLVMContextRef,
+  Name: [*]const char,
+) LLVMBasicBlockRef;
 
 pub extern fn LLVMAppendBasicBlockInContext(
   C: LLVMContextRef,
   Fn: LLVMValueRef,
   Name: [*]const char,
 ) LLVMBasicBlockRef;
-pub extern fn LLVMGetEntryBasicBlock(Fn: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMAppendBasicBlock(Fn: LLVMValueRef, Name: [*]const char) LLVMBasicBlockRef;
+
+pub extern fn LLVMInsertBasicBlockInContext(
+  C: LLVMContextRef,
+  BB: LLVMBasicBlockRef,
+  Name: [*]const char,
+) LLVMBasicBlockRef;
+
+pub extern fn LLVMInsertBasicBlock(
+  InsertBeforeBB: LLVMBasicBlockRef,
+  Name: [*]const char,
+) LLVMBasicBlockRef;
+
+pub extern fn LLVMDeleteBasicBlock(BB: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMRemoveBasicBlockFromParent(BB: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMMoveBasicBlockBefore(BB: LLVMBasicBlockRef, MovePos: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMMoveBasicBlockAfter(BB: LLVMBasicBlockRef, MovePos: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMGetFirstInstruction(BB: LLVMBasicBlockRef) LLVMValueRef;
+
+pub extern fn LLVMGetLastInstruction(BB: LLVMBasicBlockRef) LLVMValueRef;
+
+pub extern fn LLVMHasMetadata(Val: LLVMValueRef) c_int;
+
+pub extern fn LLVMGetMetadata(Val: LLVMValueRef, KindID: c_uint) LLVMValueRef;
+
+pub extern fn LLVMSetMetadata(Val: LLVMValueRef, KindID: c_uint, Node: LLVMValueRef) void;
+
+pub extern fn LLVMInstructionGetAllMetadataOtherThanDebugLoc(
+  Instr: LLVMValueRef,
+  NumEntries: *c_int,
+) *LLVMValueMetadataEntry;
+
+pub extern fn LLVMGetInstructionParent(Inst: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetNextInstruction(Inst: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetPreviousInstruction(Inst: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMInstructionRemoveFromParent(Inst: LLVMValueRef) void;
+
+pub extern fn LLVMInstructionEraseFromParent(Inst: LLVMValueRef) void;
+
+pub extern fn LLVMDeleteInstruction(Inst: LLVMValueRef) void;
+
+pub extern fn LLVMGetInstructionOpcode(Inst: LLVMValueRef) LLVMOpcode;
+
+pub extern fn LLVMGetICmpPredicate(Inst: LLVMValueRef) LLVMIntPredicate;
+
+pub extern fn LLVMGetICmpSameSign(Inst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetICmpSameSign(Inst: LLVMValueRef, SameSign: LLVMBool) void;
+
+pub extern fn LLVMGetFCmpPredicate(Inst: LLVMValueRef) LLVMRealPredicate;
+
+pub extern fn LLVMInstructionClone(Inst: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMIsATerminatorInst(Inst: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetFirstDbgRecord(Inst: LLVMValueRef) LLVMDbgRecordRef;
+
+pub extern fn LLVMGetLastDbgRecord(Inst: LLVMValueRef) LLVMDbgRecordRef;
+
+pub extern fn LLVMGetNextDbgRecord(DbgRecord: LLVMDbgRecordRef) LLVMDbgRecordRef;
+
+pub extern fn LLVMGetPreviousDbgRecord(DbgRecord: LLVMDbgRecordRef) LLVMDbgRecordRef;
+
+pub extern fn LLVMDbgRecordGetDebugLoc(Rec: LLVMDbgRecordRef) LLVMMetadataRef;
+
+pub extern fn LLVMDbgRecordGetKind(Rec: LLVMDbgRecordRef) LLVMDbgRecordKind;
+
+pub extern fn LLVMDbgVariableRecordGetValue(Rec: LLVMDbgRecordRef, OpIdx: c_uint) LLVMValueRef;
+
+pub extern fn LLVMDbgVariableRecordGetVariable(Rec: LLVMDbgRecordRef) LLVMMetadataRef;
+
+pub extern fn LLVMDbgVariableRecordGetExpression(Rec: LLVMDbgRecordRef) LLVMMetadataRef;
+
+pub extern fn LLVMGetNumArgOperands(Instr: LLVMValueRef) c_uint;
+
+pub extern fn LLVMSetInstructionCallConv(Instr: LLVMValueRef, CC: c_uint) void;
+
+pub extern fn LLVMGetInstructionCallConv(Instr: LLVMValueRef) c_uint;
+
+pub extern fn LLVMSetInstrParamAlignment(
+  Instr: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  Align: c_uint,
+) void;
+
+pub extern fn LLVMAddCallSiteAttribute(
+  C: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  A: LLVMAttributeRef,
+) void;
+
+pub extern fn LLVMGetCallSiteAttributeCount(C: LLVMValueRef, Idx: LLVMAttributeIndex) c_uint;
+
+pub extern fn LLVMGetCallSiteAttributes(
+  C: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  Attrs: *LLVMAttributeRef,
+) void;
+
+pub extern fn LLVMGetCallSiteEnumAttribute(
+  C: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  KindID: c_uint,
+) LLVMAttributeRef;
+
+pub extern fn LLVMGetCallSiteStringAttribute(
+  C: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  K: [*]const char,
+  KLen: c_uint,
+) LLVMAttributeRef;
+
+pub extern fn LLVMRemoveCallSiteEnumAttribute(
+  C: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  KindID: c_uint,
+) void;
+
+pub extern fn LLVMRemoveCallSiteStringAttribute(
+  C: LLVMValueRef,
+  Idx: LLVMAttributeIndex,
+  K: [*]const char,
+  KLen: c_uint,
+) void;
+
+pub extern fn LLVMGetCalledFunctionType(C: LLVMValueRef) LLVMTypeRef;
+
+pub extern fn LLVMGetCalledValue(Instr: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMGetNumOperandBundles(C: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetOperandBundleAtIndex(C: LLVMValueRef, Index: c_uint) LLVMOperandBundleRef;
+
+pub extern fn LLVMIsTailCall(CallInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetTailCall(CallInst: LLVMValueRef, IsTailCall: LLVMBool) void;
+
+pub extern fn LLVMGetTailCallKind(CallInst: LLVMValueRef) LLVMTailCallKind;
+
+pub extern fn LLVMSetTailCallKind(CallInst: LLVMValueRef, kind: LLVMTailCallKind) void;
+
+pub extern fn LLVMGetNormalDest(InvokeInst: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetUnwindDest(InvokeInst: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMSetNormalDest(InvokeInst: LLVMValueRef, B: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMSetUnwindDest(InvokeInst: LLVMValueRef, B: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMGetCallBrDefaultDest(CallBr: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetCallBrNumIndirectDests(CallBr: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetCallBrIndirectDest(CallBr: LLVMValueRef, Idx: c_uint) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetNumSuccessors(Term: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetSuccessor(Term: LLVMValueRef, i: c_uint) LLVMBasicBlockRef;
+
+pub extern fn LLVMSetSuccessor(Term: LLVMValueRef, i: c_uint, block: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMIsConditional(Branch: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetCondition(Branch: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMSetCondition(Branch: LLVMValueRef, Cond: LLVMValueRef) void;
+
+pub extern fn LLVMGetSwitchDefaultDest(SwitchInstr: LLVMValueRef) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetSwitchCaseValue(SwitchInstr: LLVMValueRef, i: c_uint) LLVMValueRef;
+
+pub extern fn LLVMSetSwitchCaseValue(
+  SwitchInstr: LLVMValueRef,
+  i: c_uint,
+  CaseValue: LLVMValueRef,
+) void;
+
+pub extern fn LLVMGetAllocatedType(Alloca: LLVMValueRef) LLVMTypeRef;
+
+pub extern fn LLVMIsInBounds(GEP: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetIsInBounds(GEP: LLVMValueRef, InBounds: LLVMBool) void;
+
+pub extern fn LLVMGetGEPSourceElementType(GEP: LLVMValueRef) LLVMTypeRef;
+
+pub extern fn LLVMGEPGetNoWrapFlags(GEP: LLVMValueRef) LLVMGEPNoWrapFlags;
+
+pub extern fn LLVMGEPSetNoWrapFlags(GEP: LLVMValueRef, NoWrapFlags: LLVMGEPNoWrapFlags) void;
+
+pub extern fn LLVMAddIncoming(
+  PhiNode: LLVMValueRef,
+  IncomingValues: *LLVMValueRef,
+  IncomingBlocks: *LLVMBasicBlockRef,
+  Count: c_uint,
+) void;
+
+pub extern fn LLVMCountIncoming(PhiNode: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetIncomingValue(PhiNode: LLVMValueRef, Index: c_uint) LLVMValueRef;
+
+pub extern fn LLVMGetIncomingBlock(PhiNode: LLVMValueRef, Index: c_uint) LLVMBasicBlockRef;
+
+pub extern fn LLVMGetNumIndices(Inst: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetIndices(Inst: LLVMValueRef) *const c_uint;
+
 pub extern fn LLVMCreateBuilderInContext(C: LLVMContextRef) LLVMBuilderRef;
-pub extern fn LLVMDisposeBuilder(Builder: LLVMBuilderRef) void;
+
+pub extern fn LLVMCreateBuilder() LLVMBuilderRef;
+
+pub extern fn LLVMPositionBuilder(
+  Builder: LLVMBuilderRef,
+  Block: LLVMBasicBlockRef,
+  Instr: LLVMValueRef,
+) void;
+
+pub extern fn LLVMPositionBuilderBeforeDbgRecords(
+  Builder: LLVMBuilderRef,
+  Block: LLVMBasicBlockRef,
+  Inst: LLVMValueRef,
+) void;
+
+pub extern fn LLVMPositionBuilderBefore(Builder: LLVMBuilderRef, Instr: LLVMValueRef) void;
+
+pub extern fn LLVMPositionBuilderBeforeInstrAndDbgRecords(
+  Builder: LLVMBuilderRef,
+  Instr: LLVMValueRef,
+) void;
+
 pub extern fn LLVMPositionBuilderAtEnd(Builder: LLVMBuilderRef, Block: LLVMBasicBlockRef) void;
+
 pub extern fn LLVMGetInsertBlock(Builder: LLVMBuilderRef) LLVMBasicBlockRef;
+
 pub extern fn LLVMClearInsertionPosition(Builder: LLVMBuilderRef) void;
 
-pub extern fn LLVMBuildRetVoid(B: LLVMBuilderRef) LLVMValueRef;
-pub extern fn LLVMBuildRet(B: LLVMBuilderRef, V: LLVMValueRef) LLVMValueRef;
-pub extern fn LLVMBuildBr(B: LLVMBuilderRef, Dest: LLVMBasicBlockRef) LLVMValueRef;
+pub extern fn LLVMInsertIntoBuilder(Builder: LLVMBuilderRef, Instr: LLVMValueRef) void;
+
+pub extern fn LLVMInsertIntoBuilderWithName(
+  Builder: LLVMBuilderRef,
+  Instr: LLVMValueRef,
+  Name: [*]const char,
+) void;
+
+pub extern fn LLVMDisposeBuilder(Builder: LLVMBuilderRef) void;
+
+pub extern fn LLVMGetCurrentDebugLocation2(Builder: LLVMBuilderRef) LLVMMetadataRef;
+
+pub extern fn LLVMSetCurrentDebugLocation2(Builder: LLVMBuilderRef, Loc: LLVMMetadataRef) void;
+
+pub extern fn LLVMSetInstDebugLocation(Builder: LLVMBuilderRef, Inst: LLVMValueRef) void;
+
+pub extern fn LLVMAddMetadataToInst(Builder: LLVMBuilderRef, Inst: LLVMValueRef) void;
+
+pub extern fn LLVMBuilderGetDefaultFPMathTag(Builder: LLVMBuilderRef) LLVMMetadataRef;
+
+pub extern fn LLVMBuilderSetDefaultFPMathTag(
+  Builder: LLVMBuilderRef,
+  FPMathTag: LLVMMetadataRef,
+) void;
+
+pub extern fn LLVMGetBuilderContext(Builder: LLVMBuilderRef) LLVMContextRef;
+
+pub extern fn LLVMSetCurrentDebugLocation(Builder: LLVMBuilderRef, L: LLVMValueRef) void;
+
+pub extern fn LLVMGetCurrentDebugLocation(Builder: LLVMBuilderRef) LLVMValueRef;
+
+pub extern fn LLVMBuildRetVoid(p0: LLVMBuilderRef) LLVMValueRef;
+
+pub extern fn LLVMBuildRet(p0: LLVMBuilderRef, V: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMBuildAggregateRet(
+  p0: LLVMBuilderRef,
+  RetVals: *LLVMValueRef,
+  N: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildBr(p0: LLVMBuilderRef, Dest: LLVMBasicBlockRef) LLVMValueRef;
+
 pub extern fn LLVMBuildCondBr(
-  B: LLVMBuilderRef,
+  p0: LLVMBuilderRef,
   If: LLVMValueRef,
   Then: LLVMBasicBlockRef,
   Else: LLVMBasicBlockRef,
 ) LLVMValueRef;
+
 pub extern fn LLVMBuildSwitch(
-  B: LLVMBuilderRef,
+  p0: LLVMBuilderRef,
   V: LLVMValueRef,
   Else: LLVMBasicBlockRef,
-  NumCases: u32,
+  NumCases: c_uint,
 ) LLVMValueRef;
+
+pub extern fn LLVMBuildIndirectBr(
+  B: LLVMBuilderRef,
+  Addr: LLVMValueRef,
+  NumDests: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCallBr(
+  B: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Fn: LLVMValueRef,
+  DefaultDest: LLVMBasicBlockRef,
+  IndirectDests: *LLVMBasicBlockRef,
+  NumIndirectDests: c_uint,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Bundles: *LLVMOperandBundleRef,
+  NumBundles: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildInvoke2(
+  p0: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Fn: LLVMValueRef,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Then: LLVMBasicBlockRef,
+  Catch: LLVMBasicBlockRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildInvokeWithOperandBundles(
+  p0: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Fn: LLVMValueRef,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Then: LLVMBasicBlockRef,
+  Catch: LLVMBasicBlockRef,
+  Bundles: *LLVMOperandBundleRef,
+  NumBundles: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildUnreachable(p0: LLVMBuilderRef) LLVMValueRef;
+
+pub extern fn LLVMBuildResume(B: LLVMBuilderRef, Exn: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMBuildLandingPad(
+  B: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  PersFn: LLVMValueRef,
+  NumClauses: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCleanupRet(
+  B: LLVMBuilderRef,
+  CatchPad: LLVMValueRef,
+  BB: LLVMBasicBlockRef,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCatchRet(
+  B: LLVMBuilderRef,
+  CatchPad: LLVMValueRef,
+  BB: LLVMBasicBlockRef,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCatchPad(
+  B: LLVMBuilderRef,
+  ParentPad: LLVMValueRef,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCleanupPad(
+  B: LLVMBuilderRef,
+  ParentPad: LLVMValueRef,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCatchSwitch(
+  B: LLVMBuilderRef,
+  ParentPad: LLVMValueRef,
+  UnwindBB: LLVMBasicBlockRef,
+  NumHandlers: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
 pub extern fn LLVMAddCase(Switch: LLVMValueRef, OnVal: LLVMValueRef, Dest: LLVMBasicBlockRef) void;
-pub extern fn LLVMBuildUnreachable(B: LLVMBuilderRef) LLVMValueRef;
+
+pub extern fn LLVMAddDestination(IndirectBr: LLVMValueRef, Dest: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMGetNumClauses(LandingPad: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetClause(LandingPad: LLVMValueRef, Idx: c_uint) LLVMValueRef;
+
+pub extern fn LLVMAddClause(LandingPad: LLVMValueRef, ClauseVal: LLVMValueRef) void;
+
+pub extern fn LLVMIsCleanup(LandingPad: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetCleanup(LandingPad: LLVMValueRef, Val: LLVMBool) void;
+
+pub extern fn LLVMAddHandler(CatchSwitch: LLVMValueRef, Dest: LLVMBasicBlockRef) void;
+
+pub extern fn LLVMGetNumHandlers(CatchSwitch: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetHandlers(CatchSwitch: LLVMValueRef, Handlers: *LLVMBasicBlockRef) void;
+
+pub extern fn LLVMGetArgOperand(Funclet: LLVMValueRef, i: c_uint) LLVMValueRef;
+
+pub extern fn LLVMSetArgOperand(Funclet: LLVMValueRef, i: c_uint, value: LLVMValueRef) void;
+
+pub extern fn LLVMGetParentCatchSwitch(CatchPad: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMSetParentCatchSwitch(CatchPad: LLVMValueRef, CatchSwitch: LLVMValueRef) void;
 
 pub extern fn LLVMBuildAdd(
-  B: LLVMBuilderRef,
+  p0: LLVMBuilderRef,
   LHS: LLVMValueRef,
   RHS: LLVMValueRef,
   Name: [*]const char,
 ) LLVMValueRef;
-pub extern fn LLVMBuildSub(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildMul(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildUDiv(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildSDiv(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildURem(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildSRem(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFAdd(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFSub(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFMul(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFDiv(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFRem(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildShl(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildLShr(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildAShr(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildAnd(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildOr(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildXor(
-  B: LLVMBuilderRef,
-  LHS: LLVMValueRef,
-  RHS: LLVMValueRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildNeg(B: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
-pub extern fn LLVMBuildFNeg(B: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
-pub extern fn LLVMBuildNot(B: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
 
-pub extern fn LLVMBuildAlloca(B: LLVMBuilderRef, Ty: LLVMTypeRef, Name: [*]const char) LLVMValueRef;
-pub extern fn LLVMBuildArrayAlloca(
+pub extern fn LLVMBuildNSWAdd(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildNUWAdd(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFAdd(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildSub(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildNSWSub(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildNUWSub(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFSub(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildMul(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildNSWMul(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildNUWMul(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFMul(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildUDiv(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildExactUDiv(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildSDiv(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildExactSDiv(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFDiv(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildURem(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildSRem(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFRem(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildShl(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildLShr(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAShr(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAnd(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildOr(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildXor(
+  p0: LLVMBuilderRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildBinOp(
   B: LLVMBuilderRef,
+  Op: LLVMOpcode,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildNeg(p0: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMBuildNSWNeg(B: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMBuildNUWNeg(B: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMBuildFNeg(p0: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMBuildNot(p0: LLVMBuilderRef, V: LLVMValueRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMGetNUW(ArithInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetNUW(ArithInst: LLVMValueRef, HasNUW: LLVMBool) void;
+
+pub extern fn LLVMGetNSW(ArithInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetNSW(ArithInst: LLVMValueRef, HasNSW: LLVMBool) void;
+
+pub extern fn LLVMGetExact(DivOrShrInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetExact(DivOrShrInst: LLVMValueRef, IsExact: LLVMBool) void;
+
+pub extern fn LLVMGetNNeg(NonNegInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetNNeg(NonNegInst: LLVMValueRef, IsNonNeg: LLVMBool) void;
+
+pub extern fn LLVMGetFastMathFlags(FPMathInst: LLVMValueRef) LLVMFastMathFlags;
+
+pub extern fn LLVMSetFastMathFlags(FPMathInst: LLVMValueRef, FMF: LLVMFastMathFlags) void;
+
+pub extern fn LLVMCanValueUseFastMathFlags(Inst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetIsDisjoint(Inst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetIsDisjoint(Inst: LLVMValueRef, IsDisjoint: LLVMBool) void;
+
+pub extern fn LLVMBuildMalloc(
+  p0: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildArrayMalloc(
+  p0: LLVMBuilderRef,
   Ty: LLVMTypeRef,
   Val: LLVMValueRef,
   Name: [*]const char,
 ) LLVMValueRef;
-pub extern fn LLVMBuildLoad2(
+
+pub extern fn LLVMBuildMemSet(
   B: LLVMBuilderRef,
+  Ptr: LLVMValueRef,
+  Val: LLVMValueRef,
+  Len: LLVMValueRef,
+  Align: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildMemCpy(
+  B: LLVMBuilderRef,
+  Dst: LLVMValueRef,
+  DstAlign: c_uint,
+  Src: LLVMValueRef,
+  SrcAlign: c_uint,
+  Size: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildMemMove(
+  B: LLVMBuilderRef,
+  Dst: LLVMValueRef,
+  DstAlign: c_uint,
+  Src: LLVMValueRef,
+  SrcAlign: c_uint,
+  Size: LLVMValueRef,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAlloca(
+  p0: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildArrayAlloca(
+  p0: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Val: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFree(p0: LLVMBuilderRef, PointerVal: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMBuildLoad2(
+  p0: LLVMBuilderRef,
   Ty: LLVMTypeRef,
   PointerVal: LLVMValueRef,
   Name: [*]const char,
 ) LLVMValueRef;
-pub extern fn LLVMBuildStore(B: LLVMBuilderRef, Val: LLVMValueRef, Ptr: LLVMValueRef) LLVMValueRef;
+
+pub extern fn LLVMBuildStore(p0: LLVMBuilderRef, Val: LLVMValueRef, Ptr: LLVMValueRef) LLVMValueRef;
+
 pub extern fn LLVMBuildGEP2(
   B: LLVMBuilderRef,
   Ty: LLVMTypeRef,
   Pointer: LLVMValueRef,
   Indices: *LLVMValueRef,
-  NumIndices: u32,
+  NumIndices: c_uint,
   Name: [*]const char,
 ) LLVMValueRef;
+
 pub extern fn LLVMBuildInBoundsGEP2(
   B: LLVMBuilderRef,
   Ty: LLVMTypeRef,
   Pointer: LLVMValueRef,
   Indices: *LLVMValueRef,
-  NumIndices: u32,
+  NumIndices: c_uint,
   Name: [*]const char,
 ) LLVMValueRef;
+
+pub extern fn LLVMBuildGEPWithNoWrapFlags(
+  B: LLVMBuilderRef,
+  Ty: LLVMTypeRef,
+  Pointer: LLVMValueRef,
+  Indices: *LLVMValueRef,
+  NumIndices: c_uint,
+  Name: [*]const char,
+  NoWrapFlags: LLVMGEPNoWrapFlags,
+) LLVMValueRef;
+
 pub extern fn LLVMBuildStructGEP2(
   B: LLVMBuilderRef,
   Ty: LLVMTypeRef,
   Pointer: LLVMValueRef,
-  Idx: u32,
+  Idx: c_uint,
   Name: [*]const char,
 ) LLVMValueRef;
-pub extern fn LLVMBuildMemCpy(
-  B: LLVMBuilderRef,
-  Dst: LLVMValueRef,
-  DstAlign: u32,
-  Src: LLVMValueRef,
-  SrcAlign: u32,
-  Size: LLVMValueRef,
-) LLVMValueRef;
+
 pub extern fn LLVMBuildGlobalString(
   B: LLVMBuilderRef,
   Str: [*]const char,
   Name: [*]const char,
 ) LLVMValueRef;
+
 pub extern fn LLVMBuildGlobalStringPtr(
   B: LLVMBuilderRef,
   Str: [*]const char,
   Name: [*]const char,
 ) LLVMValueRef;
 
-pub extern fn LLVMBuildICmp(
+pub extern fn LLVMGetVolatile(Inst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetVolatile(MemoryAccessInst: LLVMValueRef, IsVolatile: LLVMBool) void;
+
+pub extern fn LLVMGetWeak(CmpXchgInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetWeak(CmpXchgInst: LLVMValueRef, IsWeak: LLVMBool) void;
+
+pub extern fn LLVMGetOrdering(MemoryAccessInst: LLVMValueRef) LLVMAtomicOrdering;
+
+pub extern fn LLVMSetOrdering(MemoryAccessInst: LLVMValueRef, Ordering: LLVMAtomicOrdering) void;
+
+pub extern fn LLVMGetAtomicRMWBinOp(AtomicRMWInst: LLVMValueRef) LLVMAtomicRMWBinOp;
+
+pub extern fn LLVMSetAtomicRMWBinOp(AtomicRMWInst: LLVMValueRef, BinOp: LLVMAtomicRMWBinOp) void;
+
+pub extern fn LLVMBuildTrunc(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildZExt(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildSExt(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFPToUI(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFPToSI(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildUIToFP(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildSIToFP(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFPTrunc(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFPExt(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildPtrToInt(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildIntToPtr(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildBitCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAddrSpaceCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildZExtOrBitCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildSExtOrBitCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildTruncOrBitCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCast(
   B: LLVMBuilderRef,
+  Op: LLVMOpcode,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildPointerCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildIntCast2(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  IsSigned: LLVMBool,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFPCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildIntCast(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  DestTy: LLVMTypeRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMGetCastOpcode(
+  Src: LLVMValueRef,
+  SrcIsSigned: LLVMBool,
+  DestTy: LLVMTypeRef,
+  DestIsSigned: LLVMBool,
+) LLVMOpcode;
+
+pub extern fn LLVMBuildICmp(
+  p0: LLVMBuilderRef,
   Op: LLVMIntPredicate,
   LHS: LLVMValueRef,
   RHS: LLVMValueRef,
   Name: [*]const char,
 ) LLVMValueRef;
+
 pub extern fn LLVMBuildFCmp(
-  B: LLVMBuilderRef,
+  p0: LLVMBuilderRef,
   Op: LLVMRealPredicate,
   LHS: LLVMValueRef,
   RHS: LLVMValueRef,
   Name: [*]const char,
 ) LLVMValueRef;
+
+pub extern fn LLVMBuildPhi(p0: LLVMBuilderRef, Ty: LLVMTypeRef, Name: [*]const char) LLVMValueRef;
+
+pub extern fn LLVMBuildCall2(
+  p0: LLVMBuilderRef,
+  p1: LLVMTypeRef,
+  Fn: LLVMValueRef,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildCallWithOperandBundles(
+  p0: LLVMBuilderRef,
+  p1: LLVMTypeRef,
+  Fn: LLVMValueRef,
+  Args: *LLVMValueRef,
+  NumArgs: c_uint,
+  Bundles: *LLVMOperandBundleRef,
+  NumBundles: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
 pub extern fn LLVMBuildSelect(
-  B: LLVMBuilderRef,
+  p0: LLVMBuilderRef,
   If: LLVMValueRef,
   Then: LLVMValueRef,
   Else: LLVMValueRef,
   Name: [*]const char,
 ) LLVMValueRef;
-pub extern fn LLVMBuildCall2(
-  B: LLVMBuilderRef,
+
+pub extern fn LLVMBuildVAArg(
+  p0: LLVMBuilderRef,
+  List: LLVMValueRef,
   Ty: LLVMTypeRef,
-  Fn: LLVMValueRef,
-  Args: *LLVMValueRef,
-  NumArgs: u32,
   Name: [*]const char,
 ) LLVMValueRef;
-pub extern fn LLVMBuildPhi(B: LLVMBuilderRef, Ty: LLVMTypeRef, Name: [*]const char) LLVMValueRef;
-pub extern fn LLVMAddIncoming(
-  PhiNode: LLVMValueRef,
-  IncomingValues: *LLVMValueRef,
-  IncomingBlocks: *LLVMBasicBlockRef,
-  Count: u32,
+
+pub extern fn LLVMBuildExtractElement(
+  p0: LLVMBuilderRef,
+  VecVal: LLVMValueRef,
+  Index: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildInsertElement(
+  p0: LLVMBuilderRef,
+  VecVal: LLVMValueRef,
+  EltVal: LLVMValueRef,
+  Index: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildShuffleVector(
+  p0: LLVMBuilderRef,
+  V1: LLVMValueRef,
+  V2: LLVMValueRef,
+  Mask: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildExtractValue(
+  p0: LLVMBuilderRef,
+  AggVal: LLVMValueRef,
+  Index: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildInsertValue(
+  p0: LLVMBuilderRef,
+  AggVal: LLVMValueRef,
+  EltVal: LLVMValueRef,
+  Index: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFreeze(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildIsNull(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildIsNotNull(
+  p0: LLVMBuilderRef,
+  Val: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildPtrDiff2(
+  p0: LLVMBuilderRef,
+  ElemTy: LLVMTypeRef,
+  LHS: LLVMValueRef,
+  RHS: LLVMValueRef,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFence(
+  B: LLVMBuilderRef,
+  ordering: LLVMAtomicOrdering,
+  singleThread: LLVMBool,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildFenceSyncScope(
+  B: LLVMBuilderRef,
+  ordering: LLVMAtomicOrdering,
+  SSID: c_uint,
+  Name: [*]const char,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAtomicRMW(
+  B: LLVMBuilderRef,
+  op: LLVMAtomicRMWBinOp,
+  PTR: LLVMValueRef,
+  Val: LLVMValueRef,
+  ordering: LLVMAtomicOrdering,
+  singleThread: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAtomicRMWSyncScope(
+  B: LLVMBuilderRef,
+  op: LLVMAtomicRMWBinOp,
+  PTR: LLVMValueRef,
+  Val: LLVMValueRef,
+  ordering: LLVMAtomicOrdering,
+  SSID: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAtomicCmpXchg(
+  B: LLVMBuilderRef,
+  Ptr: LLVMValueRef,
+  Cmp: LLVMValueRef,
+  New: LLVMValueRef,
+  SuccessOrdering: LLVMAtomicOrdering,
+  FailureOrdering: LLVMAtomicOrdering,
+  SingleThread: LLVMBool,
+) LLVMValueRef;
+
+pub extern fn LLVMBuildAtomicCmpXchgSyncScope(
+  B: LLVMBuilderRef,
+  Ptr: LLVMValueRef,
+  Cmp: LLVMValueRef,
+  New: LLVMValueRef,
+  SuccessOrdering: LLVMAtomicOrdering,
+  FailureOrdering: LLVMAtomicOrdering,
+  SSID: c_uint,
+) LLVMValueRef;
+
+pub extern fn LLVMGetNumMaskElements(ShuffleVectorInst: LLVMValueRef) c_uint;
+
+pub extern fn LLVMGetUndefMaskElem() c_int;
+
+pub extern fn LLVMGetMaskValue(ShuffleVectorInst: LLVMValueRef, Elt: c_uint) c_int;
+
+pub extern fn LLVMIsAtomicSingleThread(AtomicInst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMSetAtomicSingleThread(AtomicInst: LLVMValueRef, SingleThread: LLVMBool) void;
+
+pub extern fn LLVMIsAtomic(Inst: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMGetAtomicSyncScopeID(AtomicInst: LLVMValueRef) c_uint;
+
+pub extern fn LLVMSetAtomicSyncScopeID(AtomicInst: LLVMValueRef, SSID: c_uint) void;
+
+pub extern fn LLVMGetCmpXchgSuccessOrdering(CmpXchgInst: LLVMValueRef) LLVMAtomicOrdering;
+
+pub extern fn LLVMSetCmpXchgSuccessOrdering(
+  CmpXchgInst: LLVMValueRef,
+  Ordering: LLVMAtomicOrdering,
 ) void;
 
-pub extern fn LLVMBuildTrunc(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildZExt(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildSExt(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFPToUI(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFPToSI(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildUIToFP(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildSIToFP(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFPTrunc(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildFPExt(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildPtrToInt(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildIntToPtr(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildBitCast(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
-pub extern fn LLVMBuildAddrSpaceCast(
-  B: LLVMBuilderRef,
-  Val: LLVMValueRef,
-  DestTy: LLVMTypeRef,
-  Name: [*]const char,
-) LLVMValueRef;
+pub extern fn LLVMGetCmpXchgFailureOrdering(CmpXchgInst: LLVMValueRef) LLVMAtomicOrdering;
+
+pub extern fn LLVMSetCmpXchgFailureOrdering(
+  CmpXchgInst: LLVMValueRef,
+  Ordering: LLVMAtomicOrdering,
+) void;
+
+pub extern fn LLVMCreateModuleProviderForExistingModule(M: LLVMModuleRef) LLVMModuleProviderRef;
+
+pub extern fn LLVMDisposeModuleProvider(M: LLVMModuleProviderRef) void;
+
+pub extern fn LLVMCreateMemoryBufferWithContentsOfFile(
+  Path: [*]const char,
+  OutMemBuf: *LLVMMemoryBufferRef,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMCreateMemoryBufferWithSTDIN(
+  OutMemBuf: *LLVMMemoryBufferRef,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMCreateMemoryBufferWithMemoryRange(
+  InputData: [*]const char,
+  InputDataLength: c_int,
+  BufferName: [*]const char,
+  RequiresNullTerminator: LLVMBool,
+) LLVMMemoryBufferRef;
+
+pub extern fn LLVMCreateMemoryBufferWithMemoryRangeCopy(
+  InputData: [*]const char,
+  InputDataLength: c_int,
+  BufferName: [*]const char,
+) LLVMMemoryBufferRef;
+
+pub extern fn LLVMGetBufferStart(MemBuf: LLVMMemoryBufferRef) [*]const char;
+
+pub extern fn LLVMGetBufferSize(MemBuf: LLVMMemoryBufferRef) c_int;
+
+pub extern fn LLVMDisposeMemoryBuffer(MemBuf: LLVMMemoryBufferRef) void;
+
+pub extern fn LLVMCreatePassManager() LLVMPassManagerRef;
+
+pub extern fn LLVMCreateFunctionPassManagerForModule(M: LLVMModuleRef) LLVMPassManagerRef;
+
+pub extern fn LLVMCreateFunctionPassManager(MP: LLVMModuleProviderRef) LLVMPassManagerRef;
+
+pub extern fn LLVMRunPassManager(PM: LLVMPassManagerRef, M: LLVMModuleRef) LLVMBool;
+
+pub extern fn LLVMInitializeFunctionPassManager(FPM: LLVMPassManagerRef) LLVMBool;
+
+pub extern fn LLVMRunFunctionPassManager(FPM: LLVMPassManagerRef, F: LLVMValueRef) LLVMBool;
+
+pub extern fn LLVMFinalizeFunctionPassManager(FPM: LLVMPassManagerRef) LLVMBool;
+
+pub extern fn LLVMDisposePassManager(PM: LLVMPassManagerRef) void;
+
+pub extern fn LLVMStartMultithreaded() LLVMBool;
+
+pub extern fn LLVMStopMultithreaded() void;
+
+pub extern fn LLVMIsMultithreaded() LLVMBool;
