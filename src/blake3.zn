@@ -1,0 +1,40 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn llvm_blake3_version() [*]const char;
+
+pub extern fn llvm_blake3_hasher_init(p0: *llvm_blake3_hasher) void;
+
+pub extern fn llvm_blake3_hasher_init_keyed(p0: *llvm_blake3_hasher, key: [32]u8) void;
+
+pub extern fn llvm_blake3_hasher_init_derive_key(
+  p0: *llvm_blake3_hasher,
+  context: [*]const char,
+) void;
+
+pub extern fn llvm_blake3_hasher_init_derive_key_raw(
+  p0: *llvm_blake3_hasher,
+  context: *const void,
+  context_len: c_int,
+) void;
+
+pub extern fn llvm_blake3_hasher_update(
+  p0: *llvm_blake3_hasher,
+  input: *const void,
+  input_len: c_int,
+) void;
+
+pub extern fn llvm_blake3_hasher_finalize(
+  p0: *const llvm_blake3_hasher,
+  out: *u8,
+  out_len: c_int,
+) void;
+
+pub extern fn llvm_blake3_hasher_finalize_seek(
+  p0: *const llvm_blake3_hasher,
+  seek: u64,
+  out: *u8,
+  out_len: c_int,
+) void;
+
+pub extern fn llvm_blake3_hasher_reset(p0: *llvm_blake3_hasher) void;
