@@ -1,20 +1,38 @@
-use std.c.types;
 use llvm.types;
+use std.c.types;
 
 pub extern fn LLVMGetFirstTarget() LLVMTargetRef;
 pub extern fn LLVMGetNextTarget(T: LLVMTargetRef) LLVMTargetRef;
 pub extern fn LLVMGetTargetFromName(Name: [*]const char) LLVMTargetRef;
-pub extern fn LLVMGetTargetFromTriple(Triple: [*]const char, T: *LLVMTargetRef, ErrorMessage: *[*]char) LLVMBool;
+pub extern fn LLVMGetTargetFromTriple(
+  Triple: [*]const char,
+  T: *LLVMTargetRef,
+  ErrorMessage: *[*]char,
+) LLVMBool;
 pub extern fn LLVMTargetHasJIT(T: LLVMTargetRef) LLVMBool;
 pub extern fn LLVMTargetHasTargetMachine(T: LLVMTargetRef) LLVMBool;
 
-pub extern fn LLVMCreateTargetMachine(T: LLVMTargetRef, Triple: [*]const char, CPU: [*]const char, Features: [*]const char, Level: LLVMCodeGenOptLevel, Reloc: LLVMRelocMode, CodeModel: LLVMCodeModel) LLVMTargetMachineRef;
+pub extern fn LLVMCreateTargetMachine(
+  T: LLVMTargetRef,
+  Triple: [*]const char,
+  CPU: [*]const char,
+  Features: [*]const char,
+  Level: LLVMCodeGenOptLevel,
+  Reloc: LLVMRelocMode,
+  CodeModel: LLVMCodeModel,
+) LLVMTargetMachineRef;
 pub extern fn LLVMDisposeTargetMachine(T: LLVMTargetMachineRef) void;
 pub extern fn LLVMGetTargetMachineTarget(T: LLVMTargetMachineRef) LLVMTargetRef;
 pub extern fn LLVMGetTargetMachineTriple(T: LLVMTargetMachineRef) [*]char;
 pub extern fn LLVMGetTargetMachineCPU(T: LLVMTargetMachineRef) [*]char;
 pub extern fn LLVMGetTargetMachineFeatureString(T: LLVMTargetMachineRef) [*]char;
-pub extern fn LLVMTargetMachineEmitToFile(T: LLVMTargetMachineRef, M: LLVMModuleRef, Filename: [*]const char, codegen: LLVMCodeGenFileType, ErrorMessage: *[*]char) LLVMBool;
+pub extern fn LLVMTargetMachineEmitToFile(
+  T: LLVMTargetMachineRef,
+  M: LLVMModuleRef,
+  Filename: [*]const char,
+  codegen: LLVMCodeGenFileType,
+  ErrorMessage: *[*]char,
+) LLVMBool;
 
 pub extern fn LLVMCreateTargetDataLayout(T: LLVMTargetMachineRef) LLVMTargetDataRef;
 pub extern fn LLVMDisposeTargetData(TD: LLVMTargetDataRef) void;
@@ -27,7 +45,7 @@ pub extern fn LLVMNormalizeTargetTriple(triple: [*]const char) [*]char;
 pub extern fn LLVMGetHostCPUName() [*]char;
 pub extern fn LLVMGetHostCPUFeatures() [*]char;
 
-@arch[x86_64|i686] {
+@arch[x86_64 | i686] {
   pub extern fn LLVMInitializeX86TargetInfo() void;
   pub extern fn LLVMInitializeX86Target() void;
   pub extern fn LLVMInitializeX86TargetMC() void;
@@ -51,7 +69,7 @@ pub extern fn LLVMGetHostCPUFeatures() [*]char;
   pub extern fn LLVMInitializeARMAsmParser() void;
 }
 
-@arch[wasm32|wasm64] {
+@arch[wasm32 | wasm64] {
   pub extern fn LLVMInitializeWebAssemblyTargetInfo() void;
   pub extern fn LLVMInitializeWebAssemblyTarget() void;
   pub extern fn LLVMInitializeWebAssemblyTargetMC() void;
@@ -60,7 +78,7 @@ pub extern fn LLVMGetHostCPUFeatures() [*]char;
 }
 
 pub extern fn LLVMInitializeNative() {
-  @arch[x86_64|i686] {
+  @arch[x86_64 | i686] {
     LLVMInitializeX86TargetInfo();
     LLVMInitializeX86Target();
     LLVMInitializeX86TargetMC();
@@ -84,7 +102,7 @@ pub extern fn LLVMInitializeNative() {
     LLVMInitializeARMAsmParser();
   }
 
-  @arch[wasm32|wasm64] {
+  @arch[wasm32 | wasm64] {
     LLVMInitializeWebAssemblyTargetInfo();
     LLVMInitializeWebAssemblyTarget();
     LLVMInitializeWebAssemblyTargetMC();
