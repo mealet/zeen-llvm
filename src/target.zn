@@ -1,117 +1,365 @@
 use llvm.types;
 use std.c.types;
 
-pub extern fn LLVMGetFirstTarget() LLVMTargetRef;
-pub extern fn LLVMGetNextTarget(T: LLVMTargetRef) LLVMTargetRef;
-pub extern fn LLVMGetTargetFromName(Name: [*]const char) LLVMTargetRef;
-pub extern fn LLVMGetTargetFromTriple(
-  Triple: [*]const char,
-  T: *LLVMTargetRef,
-  ErrorMessage: *[*]char,
-) LLVMBool;
-pub extern fn LLVMTargetHasJIT(T: LLVMTargetRef) LLVMBool;
-pub extern fn LLVMTargetHasTargetMachine(T: LLVMTargetRef) LLVMBool;
-
-pub extern fn LLVMCreateTargetMachine(
-  T: LLVMTargetRef,
-  Triple: [*]const char,
-  CPU: [*]const char,
-  Features: [*]const char,
-  Level: LLVMCodeGenOptLevel,
-  Reloc: LLVMRelocMode,
-  CodeModel: LLVMCodeModel,
-) LLVMTargetMachineRef;
-pub extern fn LLVMDisposeTargetMachine(T: LLVMTargetMachineRef) void;
-pub extern fn LLVMGetTargetMachineTarget(T: LLVMTargetMachineRef) LLVMTargetRef;
-pub extern fn LLVMGetTargetMachineTriple(T: LLVMTargetMachineRef) [*]char;
-pub extern fn LLVMGetTargetMachineCPU(T: LLVMTargetMachineRef) [*]char;
-pub extern fn LLVMGetTargetMachineFeatureString(T: LLVMTargetMachineRef) [*]char;
-pub extern fn LLVMTargetMachineEmitToFile(
-  T: LLVMTargetMachineRef,
-  M: LLVMModuleRef,
-  Filename: [*]const char,
-  codegen: LLVMCodeGenFileType,
-  ErrorMessage: *[*]char,
-) LLVMBool;
-
-pub extern fn LLVMCreateTargetDataLayout(T: LLVMTargetMachineRef) LLVMTargetDataRef;
+pub extern fn LLVMInitializeAArch64TargetInfo() void;
+pub extern fn LLVMInitializeAMDGPUTargetInfo() void;
+pub extern fn LLVMInitializeARMTargetInfo() void;
+pub extern fn LLVMInitializeAVRTargetInfo() void;
+pub extern fn LLVMInitializeBPFTargetInfo() void;
+pub extern fn LLVMInitializeHexagonTargetInfo() void;
+pub extern fn LLVMInitializeLanaiTargetInfo() void;
+pub extern fn LLVMInitializeLoongArchTargetInfo() void;
+pub extern fn LLVMInitializeMipsTargetInfo() void;
+pub extern fn LLVMInitializeMSP430TargetInfo() void;
+pub extern fn LLVMInitializeNVPTXTargetInfo() void;
+pub extern fn LLVMInitializePowerPCTargetInfo() void;
+pub extern fn LLVMInitializeRISCVTargetInfo() void;
+pub extern fn LLVMInitializeSparcTargetInfo() void;
+pub extern fn LLVMInitializeSPIRVTargetInfo() void;
+pub extern fn LLVMInitializeSystemZTargetInfo() void;
+pub extern fn LLVMInitializeVETargetInfo() void;
+pub extern fn LLVMInitializeWebAssemblyTargetInfo() void;
+pub extern fn LLVMInitializeX86TargetInfo() void;
+pub extern fn LLVMInitializeXCoreTargetInfo() void;
+pub extern fn LLVMInitializeAArch64Target() void;
+pub extern fn LLVMInitializeAMDGPUTarget() void;
+pub extern fn LLVMInitializeARMTarget() void;
+pub extern fn LLVMInitializeAVRTarget() void;
+pub extern fn LLVMInitializeBPFTarget() void;
+pub extern fn LLVMInitializeHexagonTarget() void;
+pub extern fn LLVMInitializeLanaiTarget() void;
+pub extern fn LLVMInitializeLoongArchTarget() void;
+pub extern fn LLVMInitializeMipsTarget() void;
+pub extern fn LLVMInitializeMSP430Target() void;
+pub extern fn LLVMInitializeNVPTXTarget() void;
+pub extern fn LLVMInitializePowerPCTarget() void;
+pub extern fn LLVMInitializeRISCVTarget() void;
+pub extern fn LLVMInitializeSparcTarget() void;
+pub extern fn LLVMInitializeSPIRVTarget() void;
+pub extern fn LLVMInitializeSystemZTarget() void;
+pub extern fn LLVMInitializeVETarget() void;
+pub extern fn LLVMInitializeWebAssemblyTarget() void;
+pub extern fn LLVMInitializeX86Target() void;
+pub extern fn LLVMInitializeXCoreTarget() void;
+pub extern fn LLVMInitializeAArch64TargetMC() void;
+pub extern fn LLVMInitializeAMDGPUTargetMC() void;
+pub extern fn LLVMInitializeARMTargetMC() void;
+pub extern fn LLVMInitializeAVRTargetMC() void;
+pub extern fn LLVMInitializeBPFTargetMC() void;
+pub extern fn LLVMInitializeHexagonTargetMC() void;
+pub extern fn LLVMInitializeLanaiTargetMC() void;
+pub extern fn LLVMInitializeLoongArchTargetMC() void;
+pub extern fn LLVMInitializeMipsTargetMC() void;
+pub extern fn LLVMInitializeMSP430TargetMC() void;
+pub extern fn LLVMInitializeNVPTXTargetMC() void;
+pub extern fn LLVMInitializePowerPCTargetMC() void;
+pub extern fn LLVMInitializeRISCVTargetMC() void;
+pub extern fn LLVMInitializeSparcTargetMC() void;
+pub extern fn LLVMInitializeSPIRVTargetMC() void;
+pub extern fn LLVMInitializeSystemZTargetMC() void;
+pub extern fn LLVMInitializeVETargetMC() void;
+pub extern fn LLVMInitializeWebAssemblyTargetMC() void;
+pub extern fn LLVMInitializeX86TargetMC() void;
+pub extern fn LLVMInitializeXCoreTargetMC() void;
+pub extern fn LLVMInitializeAArch64AsmPrinter() void;
+pub extern fn LLVMInitializeAMDGPUAsmPrinter() void;
+pub extern fn LLVMInitializeARMAsmPrinter() void;
+pub extern fn LLVMInitializeAVRAsmPrinter() void;
+pub extern fn LLVMInitializeBPFAsmPrinter() void;
+pub extern fn LLVMInitializeHexagonAsmPrinter() void;
+pub extern fn LLVMInitializeLanaiAsmPrinter() void;
+pub extern fn LLVMInitializeLoongArchAsmPrinter() void;
+pub extern fn LLVMInitializeMipsAsmPrinter() void;
+pub extern fn LLVMInitializeMSP430AsmPrinter() void;
+pub extern fn LLVMInitializeNVPTXAsmPrinter() void;
+pub extern fn LLVMInitializePowerPCAsmPrinter() void;
+pub extern fn LLVMInitializeRISCVAsmPrinter() void;
+pub extern fn LLVMInitializeSparcAsmPrinter() void;
+pub extern fn LLVMInitializeSPIRVAsmPrinter() void;
+pub extern fn LLVMInitializeSystemZAsmPrinter() void;
+pub extern fn LLVMInitializeVEAsmPrinter() void;
+pub extern fn LLVMInitializeWebAssemblyAsmPrinter() void;
+pub extern fn LLVMInitializeX86AsmPrinter() void;
+pub extern fn LLVMInitializeXCoreAsmPrinter() void;
+pub extern fn LLVMInitializeAArch64AsmParser() void;
+pub extern fn LLVMInitializeAMDGPUAsmParser() void;
+pub extern fn LLVMInitializeARMAsmParser() void;
+pub extern fn LLVMInitializeAVRAsmParser() void;
+pub extern fn LLVMInitializeBPFAsmParser() void;
+pub extern fn LLVMInitializeHexagonAsmParser() void;
+pub extern fn LLVMInitializeLanaiAsmParser() void;
+pub extern fn LLVMInitializeLoongArchAsmParser() void;
+pub extern fn LLVMInitializeMipsAsmParser() void;
+pub extern fn LLVMInitializeMSP430AsmParser() void;
+pub extern fn LLVMInitializePowerPCAsmParser() void;
+pub extern fn LLVMInitializeRISCVAsmParser() void;
+pub extern fn LLVMInitializeSparcAsmParser() void;
+pub extern fn LLVMInitializeSystemZAsmParser() void;
+pub extern fn LLVMInitializeVEAsmParser() void;
+pub extern fn LLVMInitializeWebAssemblyAsmParser() void;
+pub extern fn LLVMInitializeX86AsmParser() void;
+pub extern fn LLVMInitializeAArch64Disassembler() void;
+pub extern fn LLVMInitializeAMDGPUDisassembler() void;
+pub extern fn LLVMInitializeARMDisassembler() void;
+pub extern fn LLVMInitializeAVRDisassembler() void;
+pub extern fn LLVMInitializeBPFDisassembler() void;
+pub extern fn LLVMInitializeHexagonDisassembler() void;
+pub extern fn LLVMInitializeLanaiDisassembler() void;
+pub extern fn LLVMInitializeLoongArchDisassembler() void;
+pub extern fn LLVMInitializeMipsDisassembler() void;
+pub extern fn LLVMInitializeMSP430Disassembler() void;
+pub extern fn LLVMInitializePowerPCDisassembler() void;
+pub extern fn LLVMInitializeRISCVDisassembler() void;
+pub extern fn LLVMInitializeSparcDisassembler() void;
+pub extern fn LLVMInitializeSystemZDisassembler() void;
+pub extern fn LLVMInitializeVEDisassembler() void;
+pub extern fn LLVMInitializeWebAssemblyDisassembler() void;
+pub extern fn LLVMInitializeX86Disassembler() void;
+pub extern fn LLVMInitializeXCoreDisassembler() void;
+pub extern fn LLVMGetModuleDataLayout(M: LLVMModuleRef) LLVMTargetDataRef;
+pub extern fn LLVMSetModuleDataLayout(M: LLVMModuleRef, DL: LLVMTargetDataRef) void;
+pub extern fn LLVMCreateTargetData(StringRep: [*]const char) LLVMTargetDataRef;
 pub extern fn LLVMDisposeTargetData(TD: LLVMTargetDataRef) void;
+pub extern fn LLVMAddTargetLibraryInfo(TLI: LLVMTargetLibraryInfoRef, PM: LLVMPassManagerRef) void;
 pub extern fn LLVMCopyStringRepOfTargetData(TD: LLVMTargetDataRef) [*]char;
-pub extern fn LLVMSetDataLayout(M: LLVMModuleRef, DataLayoutStr: [*]const char) void;
-pub extern fn LLVMSetTarget(M: LLVMModuleRef, Triple: [*]const char) void;
+pub extern fn LLVMByteOrder(TD: LLVMTargetDataRef) LLVMByteOrdering;
+pub extern fn LLVMPointerSize(TD: LLVMTargetDataRef) c_uint;
+pub extern fn LLVMPointerSizeForAS(TD: LLVMTargetDataRef, AS: c_uint) c_uint;
+pub extern fn LLVMIntPtrType(TD: LLVMTargetDataRef) LLVMTypeRef;
+pub extern fn LLVMIntPtrTypeForAS(TD: LLVMTargetDataRef, AS: c_uint) LLVMTypeRef;
+pub extern fn LLVMIntPtrTypeInContext(C: LLVMContextRef, TD: LLVMTargetDataRef) LLVMTypeRef;
+pub extern fn LLVMIntPtrTypeForASInContext(
+  C: LLVMContextRef,
+  TD: LLVMTargetDataRef,
+  AS: c_uint,
+) LLVMTypeRef;
+pub extern fn LLVMSizeOfTypeInBits(TD: LLVMTargetDataRef, Ty: LLVMTypeRef) c_ulonglong;
+pub extern fn LLVMStoreSizeOfType(TD: LLVMTargetDataRef, Ty: LLVMTypeRef) c_ulonglong;
+pub extern fn LLVMABISizeOfType(TD: LLVMTargetDataRef, Ty: LLVMTypeRef) c_ulonglong;
+pub extern fn LLVMABIAlignmentOfType(TD: LLVMTargetDataRef, Ty: LLVMTypeRef) c_uint;
+pub extern fn LLVMCallFrameAlignmentOfType(TD: LLVMTargetDataRef, Ty: LLVMTypeRef) c_uint;
+pub extern fn LLVMPreferredAlignmentOfType(TD: LLVMTargetDataRef, Ty: LLVMTypeRef) c_uint;
+pub extern fn LLVMPreferredAlignmentOfGlobal(TD: LLVMTargetDataRef, GlobalVar: LLVMValueRef) c_uint;
+pub extern fn LLVMElementAtOffset(
+  TD: LLVMTargetDataRef,
+  StructTy: LLVMTypeRef,
+  Offset: c_ulonglong,
+) c_uint;
+pub extern fn LLVMOffsetOfElement(
+  TD: LLVMTargetDataRef,
+  StructTy: LLVMTypeRef,
+  Element: c_uint,
+) c_ulonglong;
 
-pub extern fn LLVMGetDefaultTargetTriple() [*]char;
-pub extern fn LLVMNormalizeTargetTriple(triple: [*]const char) [*]char;
-pub extern fn LLVMGetHostCPUName() [*]char;
-pub extern fn LLVMGetHostCPUFeatures() [*]char;
-
-@arch[x86_64 | i686] {
-  pub extern fn LLVMInitializeX86TargetInfo() void;
-  pub extern fn LLVMInitializeX86Target() void;
-  pub extern fn LLVMInitializeX86TargetMC() void;
-  pub extern fn LLVMInitializeX86AsmPrinter() void;
-  pub extern fn LLVMInitializeX86AsmParser() void;
+pub extern fn LLVMInitializeAllTargetInfos() {
+  LLVMInitializeAArch64TargetInfo();
+  LLVMInitializeAMDGPUTargetInfo();
+  LLVMInitializeARMTargetInfo();
+  LLVMInitializeAVRTargetInfo();
+  LLVMInitializeBPFTargetInfo();
+  LLVMInitializeHexagonTargetInfo();
+  LLVMInitializeLanaiTargetInfo();
+  LLVMInitializeLoongArchTargetInfo();
+  LLVMInitializeMipsTargetInfo();
+  LLVMInitializeMSP430TargetInfo();
+  LLVMInitializeNVPTXTargetInfo();
+  LLVMInitializePowerPCTargetInfo();
+  LLVMInitializeRISCVTargetInfo();
+  LLVMInitializeSparcTargetInfo();
+  LLVMInitializeSPIRVTargetInfo();
+  LLVMInitializeSystemZTargetInfo();
+  LLVMInitializeVETargetInfo();
+  LLVMInitializeWebAssemblyTargetInfo();
+  LLVMInitializeX86TargetInfo();
+  LLVMInitializeXCoreTargetInfo();
 }
 
-@arch[aarch64] {
-  pub extern fn LLVMInitializeAArch64TargetInfo() void;
-  pub extern fn LLVMInitializeAArch64Target() void;
-  pub extern fn LLVMInitializeAArch64TargetMC() void;
-  pub extern fn LLVMInitializeAArch64AsmPrinter() void;
-  pub extern fn LLVMInitializeAArch64AsmParser() void;
+pub extern fn LLVMInitializeAllTargets() {
+  LLVMInitializeAArch64Target();
+  LLVMInitializeAMDGPUTarget();
+  LLVMInitializeARMTarget();
+  LLVMInitializeAVRTarget();
+  LLVMInitializeBPFTarget();
+  LLVMInitializeHexagonTarget();
+  LLVMInitializeLanaiTarget();
+  LLVMInitializeLoongArchTarget();
+  LLVMInitializeMipsTarget();
+  LLVMInitializeMSP430Target();
+  LLVMInitializeNVPTXTarget();
+  LLVMInitializePowerPCTarget();
+  LLVMInitializeRISCVTarget();
+  LLVMInitializeSparcTarget();
+  LLVMInitializeSPIRVTarget();
+  LLVMInitializeSystemZTarget();
+  LLVMInitializeVETarget();
+  LLVMInitializeWebAssemblyTarget();
+  LLVMInitializeX86Target();
+  LLVMInitializeXCoreTarget();
 }
 
-@arch[arm] {
-  pub extern fn LLVMInitializeARMTargetInfo() void;
-  pub extern fn LLVMInitializeARMTarget() void;
-  pub extern fn LLVMInitializeARMTargetMC() void;
-  pub extern fn LLVMInitializeARMAsmPrinter() void;
-  pub extern fn LLVMInitializeARMAsmParser() void;
+pub extern fn LLVMInitializeAllTargetMCs() {
+  LLVMInitializeAArch64TargetMC();
+  LLVMInitializeAMDGPUTargetMC();
+  LLVMInitializeARMTargetMC();
+  LLVMInitializeAVRTargetMC();
+  LLVMInitializeBPFTargetMC();
+  LLVMInitializeHexagonTargetMC();
+  LLVMInitializeLanaiTargetMC();
+  LLVMInitializeLoongArchTargetMC();
+  LLVMInitializeMipsTargetMC();
+  LLVMInitializeMSP430TargetMC();
+  LLVMInitializeNVPTXTargetMC();
+  LLVMInitializePowerPCTargetMC();
+  LLVMInitializeRISCVTargetMC();
+  LLVMInitializeSparcTargetMC();
+  LLVMInitializeSPIRVTargetMC();
+  LLVMInitializeSystemZTargetMC();
+  LLVMInitializeVETargetMC();
+  LLVMInitializeWebAssemblyTargetMC();
+  LLVMInitializeX86TargetMC();
+  LLVMInitializeXCoreTargetMC();
 }
 
-@arch[wasm32 | wasm64] {
-  pub extern fn LLVMInitializeWebAssemblyTargetInfo() void;
-  pub extern fn LLVMInitializeWebAssemblyTarget() void;
-  pub extern fn LLVMInitializeWebAssemblyTargetMC() void;
-  pub extern fn LLVMInitializeWebAssemblyAsmPrinter() void;
-  pub extern fn LLVMInitializeWebAssemblyAsmParser() void;
+pub extern fn LLVMInitializeAllAsmPrinters() {
+  LLVMInitializeAArch64AsmPrinter();
+  LLVMInitializeAMDGPUAsmPrinter();
+  LLVMInitializeARMAsmPrinter();
+  LLVMInitializeAVRAsmPrinter();
+  LLVMInitializeBPFAsmPrinter();
+  LLVMInitializeHexagonAsmPrinter();
+  LLVMInitializeLanaiAsmPrinter();
+  LLVMInitializeLoongArchAsmPrinter();
+  LLVMInitializeMipsAsmPrinter();
+  LLVMInitializeMSP430AsmPrinter();
+  LLVMInitializeNVPTXAsmPrinter();
+  LLVMInitializePowerPCAsmPrinter();
+  LLVMInitializeRISCVAsmPrinter();
+  LLVMInitializeSparcAsmPrinter();
+  LLVMInitializeSPIRVAsmPrinter();
+  LLVMInitializeSystemZAsmPrinter();
+  LLVMInitializeVEAsmPrinter();
+  LLVMInitializeWebAssemblyAsmPrinter();
+  LLVMInitializeX86AsmPrinter();
+  LLVMInitializeXCoreAsmPrinter();
 }
 
-pub extern fn LLVMInitializeNative() {
+pub extern fn LLVMInitializeAllAsmParsers() {
+  LLVMInitializeAArch64AsmParser();
+  LLVMInitializeAMDGPUAsmParser();
+  LLVMInitializeARMAsmParser();
+  LLVMInitializeAVRAsmParser();
+  LLVMInitializeBPFAsmParser();
+  LLVMInitializeHexagonAsmParser();
+  LLVMInitializeLanaiAsmParser();
+  LLVMInitializeLoongArchAsmParser();
+  LLVMInitializeMipsAsmParser();
+  LLVMInitializeMSP430AsmParser();
+  LLVMInitializePowerPCAsmParser();
+  LLVMInitializeRISCVAsmParser();
+  LLVMInitializeSparcAsmParser();
+  LLVMInitializeSystemZAsmParser();
+  LLVMInitializeVEAsmParser();
+  LLVMInitializeWebAssemblyAsmParser();
+  LLVMInitializeX86AsmParser();
+}
+
+pub extern fn LLVMInitializeAllDisassemblers() {
+  LLVMInitializeAArch64Disassembler();
+  LLVMInitializeAMDGPUDisassembler();
+  LLVMInitializeARMDisassembler();
+  LLVMInitializeAVRDisassembler();
+  LLVMInitializeBPFDisassembler();
+  LLVMInitializeHexagonDisassembler();
+  LLVMInitializeLanaiDisassembler();
+  LLVMInitializeLoongArchDisassembler();
+  LLVMInitializeMipsDisassembler();
+  LLVMInitializeMSP430Disassembler();
+  LLVMInitializePowerPCDisassembler();
+  LLVMInitializeRISCVDisassembler();
+  LLVMInitializeSparcDisassembler();
+  LLVMInitializeSystemZDisassembler();
+  LLVMInitializeVEDisassembler();
+  LLVMInitializeWebAssemblyDisassembler();
+  LLVMInitializeX86Disassembler();
+  LLVMInitializeXCoreDisassembler();
+}
+
+pub extern fn LLVMInitializeNativeTarget() LLVMBool {
   @arch[x86_64 | i686] {
     LLVMInitializeX86TargetInfo();
     LLVMInitializeX86Target();
     LLVMInitializeX86TargetMC();
-    LLVMInitializeX86AsmPrinter();
-    LLVMInitializeX86AsmParser();
-  }
-
-  @arch[aarch64] {
+    return 0;
+  } else @arch[aarch64] {
     LLVMInitializeAArch64TargetInfo();
     LLVMInitializeAArch64Target();
     LLVMInitializeAArch64TargetMC();
-    LLVMInitializeAArch64AsmPrinter();
-    LLVMInitializeAArch64AsmParser();
-  }
-
-  @arch[arm] {
+    return 0;
+  } else @arch[arm] {
     LLVMInitializeARMTargetInfo();
     LLVMInitializeARMTarget();
     LLVMInitializeARMTargetMC();
-    LLVMInitializeARMAsmPrinter();
-    LLVMInitializeARMAsmParser();
-  }
-
-  @arch[wasm32 | wasm64] {
+    return 0;
+  } else @arch[wasm32 | wasm64] {
     LLVMInitializeWebAssemblyTargetInfo();
     LLVMInitializeWebAssemblyTarget();
     LLVMInitializeWebAssemblyTargetMC();
-    LLVMInitializeWebAssemblyAsmPrinter();
-    LLVMInitializeWebAssemblyAsmParser();
+    return 0;
+  } else {
+    return 1;
   }
 }
 
-pub fn initialize_x86_plain() {
-  LLVMInitializeX86TargetInfo();
-  LLVMInitializeX86Target();
+pub extern fn LLVMInitializeNativeAsmParser() LLVMBool {
+  @arch[x86_64 | i686] {
+    LLVMInitializeX86AsmParser();
+    return 0;
+  } else @arch[aarch64] {
+    LLVMInitializeAArch64AsmParser();
+    return 0;
+  } else @arch[arm] {
+    LLVMInitializeARMAsmParser();
+    return 0;
+  } else @arch[wasm32 | wasm64] {
+    LLVMInitializeWebAssemblyAsmParser();
+    return 0;
+  } else {
+    return 1;
+  }
+}
+
+pub extern fn LLVMInitializeNativeAsmPrinter() LLVMBool {
+  @arch[x86_64 | i686] {
+    LLVMInitializeX86AsmPrinter();
+    return 0;
+  } else @arch[aarch64] {
+    LLVMInitializeAArch64AsmPrinter();
+    return 0;
+  } else @arch[arm] {
+    LLVMInitializeARMAsmPrinter();
+    return 0;
+  } else @arch[wasm32 | wasm64] {
+    LLVMInitializeWebAssemblyAsmPrinter();
+    return 0;
+  } else {
+    return 1;
+  }
+}
+
+pub extern fn LLVMInitializeNativeDisassembler() LLVMBool {
+  @arch[x86_64 | i686] {
+    LLVMInitializeX86Disassembler();
+    return 0;
+  } else @arch[aarch64] {
+    LLVMInitializeAArch64Disassembler();
+    return 0;
+  } else @arch[arm] {
+    LLVMInitializeARMDisassembler();
+    return 0;
+  } else @arch[wasm32 | wasm64] {
+    LLVMInitializeWebAssemblyDisassembler();
+    return 0;
+  } else {
+    return 1;
+  }
 }

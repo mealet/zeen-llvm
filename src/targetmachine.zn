@@ -1,0 +1,123 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMGetFirstTarget() LLVMTargetRef;
+
+pub extern fn LLVMGetNextTarget(T: LLVMTargetRef) LLVMTargetRef;
+
+pub extern fn LLVMGetTargetFromName(Name: [*]const char) LLVMTargetRef;
+
+pub extern fn LLVMGetTargetFromTriple(
+  Triple: [*]const char,
+  T: *LLVMTargetRef,
+  ErrorMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMGetTargetDescription(T: LLVMTargetRef) [*]const char;
+
+pub extern fn LLVMTargetHasJIT(T: LLVMTargetRef) LLVMBool;
+
+pub extern fn LLVMTargetHasTargetMachine(T: LLVMTargetRef) LLVMBool;
+
+pub extern fn LLVMTargetHasAsmBackend(T: LLVMTargetRef) LLVMBool;
+
+pub extern fn LLVMCreateTargetMachineOptions() LLVMTargetMachineOptionsRef;
+
+pub extern fn LLVMDisposeTargetMachineOptions(Options: LLVMTargetMachineOptionsRef) void;
+
+pub extern fn LLVMTargetMachineOptionsSetCPU(
+  Options: LLVMTargetMachineOptionsRef,
+  CPU: [*]const char,
+) void;
+
+pub extern fn LLVMTargetMachineOptionsSetFeatures(
+  Options: LLVMTargetMachineOptionsRef,
+  Features: [*]const char,
+) void;
+
+pub extern fn LLVMTargetMachineOptionsSetABI(
+  Options: LLVMTargetMachineOptionsRef,
+  ABI: [*]const char,
+) void;
+
+pub extern fn LLVMTargetMachineOptionsSetCodeGenOptLevel(
+  Options: LLVMTargetMachineOptionsRef,
+  Level: LLVMCodeGenOptLevel,
+) void;
+
+pub extern fn LLVMTargetMachineOptionsSetRelocMode(
+  Options: LLVMTargetMachineOptionsRef,
+  Reloc: LLVMRelocMode,
+) void;
+
+pub extern fn LLVMTargetMachineOptionsSetCodeModel(
+  Options: LLVMTargetMachineOptionsRef,
+  CodeModel: LLVMCodeModel,
+) void;
+
+pub extern fn LLVMCreateTargetMachineWithOptions(
+  T: LLVMTargetRef,
+  Triple: [*]const char,
+  Options: LLVMTargetMachineOptionsRef,
+) LLVMTargetMachineRef;
+
+pub extern fn LLVMCreateTargetMachine(
+  T: LLVMTargetRef,
+  Triple: [*]const char,
+  CPU: [*]const char,
+  Features: [*]const char,
+  Level: LLVMCodeGenOptLevel,
+  Reloc: LLVMRelocMode,
+  CodeModel: LLVMCodeModel,
+) LLVMTargetMachineRef;
+
+pub extern fn LLVMDisposeTargetMachine(T: LLVMTargetMachineRef) void;
+
+pub extern fn LLVMGetTargetMachineTarget(T: LLVMTargetMachineRef) LLVMTargetRef;
+
+pub extern fn LLVMGetTargetMachineTriple(T: LLVMTargetMachineRef) [*]char;
+
+pub extern fn LLVMGetTargetMachineCPU(T: LLVMTargetMachineRef) [*]char;
+
+pub extern fn LLVMGetTargetMachineFeatureString(T: LLVMTargetMachineRef) [*]char;
+
+pub extern fn LLVMCreateTargetDataLayout(T: LLVMTargetMachineRef) LLVMTargetDataRef;
+
+pub extern fn LLVMSetTargetMachineAsmVerbosity(T: LLVMTargetMachineRef, VerboseAsm: LLVMBool) void;
+
+pub extern fn LLVMSetTargetMachineFastISel(T: LLVMTargetMachineRef, Enable: LLVMBool) void;
+
+pub extern fn LLVMSetTargetMachineGlobalISel(T: LLVMTargetMachineRef, Enable: LLVMBool) void;
+
+pub extern fn LLVMSetTargetMachineGlobalISelAbort(
+  T: LLVMTargetMachineRef,
+  Mode: LLVMGlobalISelAbortMode,
+) void;
+
+pub extern fn LLVMSetTargetMachineMachineOutliner(T: LLVMTargetMachineRef, Enable: LLVMBool) void;
+
+pub extern fn LLVMTargetMachineEmitToFile(
+  T: LLVMTargetMachineRef,
+  M: LLVMModuleRef,
+  Filename: [*]const char,
+  codegen: LLVMCodeGenFileType,
+  ErrorMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMTargetMachineEmitToMemoryBuffer(
+  T: LLVMTargetMachineRef,
+  M: LLVMModuleRef,
+  codegen: LLVMCodeGenFileType,
+  ErrorMessage: *[*]char,
+  OutMemBuf: *LLVMMemoryBufferRef,
+) LLVMBool;
+
+pub extern fn LLVMGetDefaultTargetTriple() [*]char;
+
+pub extern fn LLVMNormalizeTargetTriple(triple: [*]const char) [*]char;
+
+pub extern fn LLVMGetHostCPUName() [*]char;
+
+pub extern fn LLVMGetHostCPUFeatures() [*]char;
+
+pub extern fn LLVMAddAnalysisPasses(T: LLVMTargetMachineRef, PM: LLVMPassManagerRef) void;

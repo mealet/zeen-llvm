@@ -1,5 +1,6 @@
 use llvm.core;
 use llvm.target;
+use llvm.targetmachine;
 use llvm.types;
 
 use std.c.string;
@@ -28,7 +29,9 @@ fn main() {
     LLVMDisposeMessage(error);
   }
 
-  LLVMInitializeNative();
+  let _ = LLVMInitializeNativeTarget();
+  let _ = LLVMInitializeNativeAsmPrinter();
+  let _ = LLVMInitializeNativeAsmParser();
 
   const triple = LLVMGetDefaultTargetTriple();
   let target: LLVMTargetRef = nullptr;

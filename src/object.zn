@@ -1,0 +1,106 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMCreateBinary(
+  MemBuf: LLVMMemoryBufferRef,
+  Context: LLVMContextRef,
+  ErrorMessage: *[*]char,
+) LLVMBinaryRef;
+
+pub extern fn LLVMDisposeBinary(BR: LLVMBinaryRef) void;
+
+pub extern fn LLVMBinaryCopyMemoryBuffer(BR: LLVMBinaryRef) LLVMMemoryBufferRef;
+
+pub extern fn LLVMBinaryGetType(BR: LLVMBinaryRef) LLVMBinaryType;
+
+pub extern fn LLVMMachOUniversalBinaryCopyObjectForArch(
+  BR: LLVMBinaryRef,
+  Arch: [*]const char,
+  ArchLen: c_int,
+  ErrorMessage: *[*]char,
+) LLVMBinaryRef;
+
+pub extern fn LLVMObjectFileCopySectionIterator(BR: LLVMBinaryRef) LLVMSectionIteratorRef;
+
+pub extern fn LLVMObjectFileIsSectionIteratorAtEnd(
+  BR: LLVMBinaryRef,
+  SI: LLVMSectionIteratorRef,
+) LLVMBool;
+
+pub extern fn LLVMObjectFileCopySymbolIterator(BR: LLVMBinaryRef) LLVMSymbolIteratorRef;
+
+pub extern fn LLVMObjectFileIsSymbolIteratorAtEnd(
+  BR: LLVMBinaryRef,
+  SI: LLVMSymbolIteratorRef,
+) LLVMBool;
+
+pub extern fn LLVMDisposeSectionIterator(SI: LLVMSectionIteratorRef) void;
+
+pub extern fn LLVMMoveToNextSection(SI: LLVMSectionIteratorRef) void;
+
+pub extern fn LLVMMoveToContainingSection(
+  Sect: LLVMSectionIteratorRef,
+  Sym: LLVMSymbolIteratorRef,
+) void;
+
+pub extern fn LLVMDisposeSymbolIterator(SI: LLVMSymbolIteratorRef) void;
+
+pub extern fn LLVMMoveToNextSymbol(SI: LLVMSymbolIteratorRef) void;
+
+pub extern fn LLVMGetSectionName(SI: LLVMSectionIteratorRef) [*]const char;
+
+pub extern fn LLVMGetSectionSize(SI: LLVMSectionIteratorRef) u64;
+
+pub extern fn LLVMGetSectionContents(SI: LLVMSectionIteratorRef) [*]const char;
+
+pub extern fn LLVMGetSectionAddress(SI: LLVMSectionIteratorRef) u64;
+
+pub extern fn LLVMGetSectionContainsSymbol(
+  SI: LLVMSectionIteratorRef,
+  Sym: LLVMSymbolIteratorRef,
+) LLVMBool;
+
+pub extern fn LLVMGetRelocations(Section: LLVMSectionIteratorRef) LLVMRelocationIteratorRef;
+
+pub extern fn LLVMDisposeRelocationIterator(RI: LLVMRelocationIteratorRef) void;
+
+pub extern fn LLVMIsRelocationIteratorAtEnd(
+  Section: LLVMSectionIteratorRef,
+  RI: LLVMRelocationIteratorRef,
+) LLVMBool;
+
+pub extern fn LLVMMoveToNextRelocation(RI: LLVMRelocationIteratorRef) void;
+
+pub extern fn LLVMGetSymbolName(SI: LLVMSymbolIteratorRef) [*]const char;
+
+pub extern fn LLVMGetSymbolAddress(SI: LLVMSymbolIteratorRef) u64;
+
+pub extern fn LLVMGetSymbolSize(SI: LLVMSymbolIteratorRef) u64;
+
+pub extern fn LLVMGetRelocationOffset(RI: LLVMRelocationIteratorRef) u64;
+
+pub extern fn LLVMGetRelocationSymbol(RI: LLVMRelocationIteratorRef) LLVMSymbolIteratorRef;
+
+pub extern fn LLVMGetRelocationType(RI: LLVMRelocationIteratorRef) u64;
+
+pub extern fn LLVMGetRelocationTypeName(RI: LLVMRelocationIteratorRef) [*]const char;
+
+pub extern fn LLVMGetRelocationValueString(RI: LLVMRelocationIteratorRef) [*]const char;
+
+pub extern fn LLVMCreateObjectFile(MemBuf: LLVMMemoryBufferRef) LLVMObjectFileRef;
+
+pub extern fn LLVMDisposeObjectFile(ObjectFile: LLVMObjectFileRef) void;
+
+pub extern fn LLVMGetSections(ObjectFile: LLVMObjectFileRef) LLVMSectionIteratorRef;
+
+pub extern fn LLVMIsSectionIteratorAtEnd(
+  ObjectFile: LLVMObjectFileRef,
+  SI: LLVMSectionIteratorRef,
+) LLVMBool;
+
+pub extern fn LLVMGetSymbols(ObjectFile: LLVMObjectFileRef) LLVMSymbolIteratorRef;
+
+pub extern fn LLVMIsSymbolIteratorAtEnd(
+  ObjectFile: LLVMObjectFileRef,
+  SI: LLVMSymbolIteratorRef,
+) LLVMBool;
