@@ -1,0 +1,8 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMInstallFatalErrorHandler(Handler: LLVMFatalErrorHandler) void;
+
+pub extern fn LLVMResetFatalErrorHandler() void;
+
+pub extern fn LLVMEnablePrettyStackTrace() void;

@@ -1,0 +1,15 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMWriteBitcodeToFile(M: LLVMModuleRef, Path: [*]const char) c_int;
+
+pub extern fn LLVMWriteBitcodeToFD(
+  M: LLVMModuleRef,
+  FD: c_int,
+  ShouldClose: c_int,
+  Unbuffered: c_int,
+) c_int;
+
+pub extern fn LLVMWriteBitcodeToFileHandle(M: LLVMModuleRef, Handle: c_int) c_int;
+
+pub extern fn LLVMWriteBitcodeToMemoryBuffer(M: LLVMModuleRef) LLVMMemoryBufferRef;

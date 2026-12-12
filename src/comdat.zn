@@ -1,0 +1,12 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMGetOrInsertComdat(M: LLVMModuleRef, Name: [*]const char) LLVMComdatRef;
+
+pub extern fn LLVMGetComdat(V: LLVMValueRef) LLVMComdatRef;
+
+pub extern fn LLVMSetComdat(V: LLVMValueRef, C: LLVMComdatRef) void;
+
+pub extern fn LLVMGetComdatSelectionKind(C: LLVMComdatRef) LLVMComdatSelectionKind;
+
+pub extern fn LLVMSetComdatSelectionKind(C: LLVMComdatRef, Kind: LLVMComdatSelectionKind) void;

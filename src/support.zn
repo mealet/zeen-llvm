@@ -1,0 +1,14 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMLoadLibraryPermanently(Filename: [*]const char) LLVMBool;
+
+pub extern fn LLVMParseCommandLineOptions(
+  argc: c_int,
+  argv: *const [*]const char,
+  Overview: [*]const char,
+) void;
+
+pub extern fn LLVMSearchForAddressOfSymbol(symbolName: [*]const char) *void;
+
+pub extern fn LLVMAddSymbol(symbolName: [*]const char, symbolValue: *void) void;

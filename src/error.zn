@@ -1,0 +1,16 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMGetErrorTypeId(Err: LLVMErrorRef) LLVMErrorTypeId;
+
+pub extern fn LLVMConsumeError(Err: LLVMErrorRef) void;
+
+pub extern fn LLVMCantFail(Err: LLVMErrorRef) void;
+
+pub extern fn LLVMGetErrorMessage(Err: LLVMErrorRef) [*]char;
+
+pub extern fn LLVMDisposeErrorMessage(ErrMsg: [*]char) void;
+
+pub extern fn LLVMGetStringErrorTypeId() LLVMErrorTypeId;
+
+pub extern fn LLVMCreateStringError(ErrMsg: [*]const char) LLVMErrorRef;

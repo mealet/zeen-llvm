@@ -1,0 +1,44 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMParseBitcode(
+  MemBuf: LLVMMemoryBufferRef,
+  OutModule: *LLVMModuleRef,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMParseBitcode2(MemBuf: LLVMMemoryBufferRef, OutModule: *LLVMModuleRef) LLVMBool;
+
+pub extern fn LLVMParseBitcodeInContext(
+  ContextRef: LLVMContextRef,
+  MemBuf: LLVMMemoryBufferRef,
+  OutModule: *LLVMModuleRef,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMParseBitcodeInContext2(
+  ContextRef: LLVMContextRef,
+  MemBuf: LLVMMemoryBufferRef,
+  OutModule: *LLVMModuleRef,
+) LLVMBool;
+
+pub extern fn LLVMGetBitcodeModuleInContext(
+  ContextRef: LLVMContextRef,
+  MemBuf: LLVMMemoryBufferRef,
+  OutM: *LLVMModuleRef,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMGetBitcodeModuleInContext2(
+  ContextRef: LLVMContextRef,
+  MemBuf: LLVMMemoryBufferRef,
+  OutM: *LLVMModuleRef,
+) LLVMBool;
+
+pub extern fn LLVMGetBitcodeModule(
+  MemBuf: LLVMMemoryBufferRef,
+  OutM: *LLVMModuleRef,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMGetBitcodeModule2(MemBuf: LLVMMemoryBufferRef, OutM: *LLVMModuleRef) LLVMBool;

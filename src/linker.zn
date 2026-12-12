@@ -1,0 +1,4 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMLinkModules2(Dest: LLVMModuleRef, Src: LLVMModuleRef) LLVMBool;

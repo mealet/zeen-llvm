@@ -1,0 +1,14 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMVerifyModule(
+  M: LLVMModuleRef,
+  Action: LLVMVerifierFailureAction,
+  OutMessage: *[*]char,
+) LLVMBool;
+
+pub extern fn LLVMVerifyFunction(Fn: LLVMValueRef, Action: LLVMVerifierFailureAction) LLVMBool;
+
+pub extern fn LLVMViewFunctionCFG(Fn: LLVMValueRef) void;
+
+pub extern fn LLVMViewFunctionCFGOnly(Fn: LLVMValueRef) void;

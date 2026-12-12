@@ -1,0 +1,42 @@
+use llvm.types;
+use std.c.types;
+
+pub extern fn LLVMCreateDisasm(
+  TripleName: [*]const char,
+  DisInfo: *void,
+  TagType: c_int,
+  GetOpInfo: LLVMOpInfoCallback,
+  SymbolLookUp: LLVMSymbolLookupCallback,
+) LLVMDisasmContextRef;
+
+pub extern fn LLVMCreateDisasmCPU(
+  Triple: [*]const char,
+  CPU: [*]const char,
+  DisInfo: *void,
+  TagType: c_int,
+  GetOpInfo: LLVMOpInfoCallback,
+  SymbolLookUp: LLVMSymbolLookupCallback,
+) LLVMDisasmContextRef;
+
+pub extern fn LLVMCreateDisasmCPUFeatures(
+  Triple: [*]const char,
+  CPU: [*]const char,
+  Features: [*]const char,
+  DisInfo: *void,
+  TagType: c_int,
+  GetOpInfo: LLVMOpInfoCallback,
+  SymbolLookUp: LLVMSymbolLookupCallback,
+) LLVMDisasmContextRef;
+
+pub extern fn LLVMSetDisasmOptions(DC: LLVMDisasmContextRef, Options: u64) c_int;
+
+pub extern fn LLVMDisasmDispose(DC: LLVMDisasmContextRef) void;
+
+pub extern fn LLVMDisasmInstruction(
+  DC: LLVMDisasmContextRef,
+  Bytes: *u8,
+  BytesSize: u64,
+  PC: u64,
+  OutString: [*]char,
+  OutStringSize: c_int,
+) c_int;
