@@ -1,0 +1,11 @@
+version = 3
+
+[[package]]
+name = "llvm"
+version = "0.1.0"
+zeen = "0.8.0"
+dependencies = []
+
+[package.build]
+output = "llvm"
+link = ["LLVM-22"]

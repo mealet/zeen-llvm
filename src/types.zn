@@ -1,0 +1,130 @@
+use std.c.types;
+
+pub struct LLVMContext {}
+pub struct LLVMModule {}
+pub struct LLVMType {}
+pub struct LLVMValue {}
+pub struct LLVMBasicBlock {}
+pub struct LLVMBuilder {}
+pub struct LLVMTarget {}
+pub struct LLVMTargetMachine {}
+pub struct LLVMTargetData {}
+pub struct LLVMMemoryBuffer {}
+
+pub alias LLVMContextRef = *LLVMContext;
+pub alias LLVMModuleRef = *LLVMModule;
+pub alias LLVMTypeRef = *LLVMType;
+pub alias LLVMValueRef = *LLVMValue;
+pub alias LLVMBasicBlockRef = *LLVMBasicBlock;
+pub alias LLVMBuilderRef = *LLVMBuilder;
+pub alias LLVMTargetRef = *LLVMTarget;
+pub alias LLVMTargetMachineRef = *LLVMTargetMachine;
+pub alias LLVMTargetDataRef = *LLVMTargetData;
+pub alias LLVMMemoryBufferRef = *LLVMMemoryBuffer;
+
+pub alias LLVMBool = c_int;
+pub alias LLVMTypeKind = c_int;
+pub alias LLVMIntPredicate = c_int;
+pub alias LLVMRealPredicate = c_int;
+pub alias LLVMLinkage = c_int;
+pub alias LLVMVisibility = c_int;
+pub alias LLVMCodeGenOptLevel = c_int;
+pub alias LLVMRelocMode = c_int;
+pub alias LLVMCodeModel = c_int;
+pub alias LLVMCodeGenFileType = c_int;
+
+pub const LLVMVoidTypeKind: LLVMTypeKind = 0;
+pub const LLVMHalfTypeKind: LLVMTypeKind = 1;
+pub const LLVMFloatTypeKind: LLVMTypeKind = 2;
+pub const LLVMDoubleTypeKind: LLVMTypeKind = 3;
+pub const LLVMX86_FP80TypeKind: LLVMTypeKind = 4;
+pub const LLVMFP128TypeKind: LLVMTypeKind = 5;
+pub const LLVMPPC_FP128TypeKind: LLVMTypeKind = 6;
+pub const LLVMLabelTypeKind: LLVMTypeKind = 7;
+pub const LLVMIntegerTypeKind: LLVMTypeKind = 8;
+pub const LLVMFunctionTypeKind: LLVMTypeKind = 9;
+pub const LLVMStructTypeKind: LLVMTypeKind = 10;
+pub const LLVMArrayTypeKind: LLVMTypeKind = 11;
+pub const LLVMPointerTypeKind: LLVMTypeKind = 12;
+pub const LLVMVectorTypeKind: LLVMTypeKind = 13;
+pub const LLVMMetadataTypeKind: LLVMTypeKind = 14;
+pub const LLVMX86_MMXTypeKind: LLVMTypeKind = 15;
+pub const LLVMTokenTypeKind: LLVMTypeKind = 16;
+pub const LLVMScalableVectorTypeKind: LLVMTypeKind = 17;
+pub const LLVMBFloatTypeKind: LLVMTypeKind = 18;
+pub const LLVMX86_AMXTypeKind: LLVMTypeKind = 19;
+pub const LLVMTargetExtTypeKind: LLVMTypeKind = 20;
+
+pub const LLVMIntEQ: LLVMIntPredicate = 32;
+pub const LLVMIntNE: LLVMIntPredicate = 33;
+pub const LLVMIntUGT: LLVMIntPredicate = 34;
+pub const LLVMIntUGE: LLVMIntPredicate = 35;
+pub const LLVMIntULT: LLVMIntPredicate = 36;
+pub const LLVMIntULE: LLVMIntPredicate = 37;
+pub const LLVMIntSGT: LLVMIntPredicate = 38;
+pub const LLVMIntSGE: LLVMIntPredicate = 39;
+pub const LLVMIntSLT: LLVMIntPredicate = 40;
+pub const LLVMIntSLE: LLVMIntPredicate = 41;
+
+pub const LLVMRealPredicateFalse: LLVMRealPredicate = 0;
+pub const LLVMRealOEQ: LLVMRealPredicate = 1;
+pub const LLVMRealOGT: LLVMRealPredicate = 2;
+pub const LLVMRealOGE: LLVMRealPredicate = 3;
+pub const LLVMRealOLT: LLVMRealPredicate = 4;
+pub const LLVMRealOLE: LLVMRealPredicate = 5;
+pub const LLVMRealONE: LLVMRealPredicate = 6;
+pub const LLVMRealORD: LLVMRealPredicate = 7;
+pub const LLVMRealUNO: LLVMRealPredicate = 8;
+pub const LLVMRealUEQ: LLVMRealPredicate = 9;
+pub const LLVMRealUGT: LLVMRealPredicate = 10;
+pub const LLVMRealUGE: LLVMRealPredicate = 11;
+pub const LLVMRealULT: LLVMRealPredicate = 12;
+pub const LLVMRealULE: LLVMRealPredicate = 13;
+pub const LLVMRealUNE: LLVMRealPredicate = 14;
+pub const LLVMRealPredicateTrue: LLVMRealPredicate = 15;
+
+pub const LLVMExternalLinkage: LLVMLinkage = 0;
+pub const LLVMAvailableExternallyLinkage: LLVMLinkage = 1;
+pub const LLVMLinkOnceAnyLinkage: LLVMLinkage = 2;
+pub const LLVMLinkOnceODRLinkage: LLVMLinkage = 3;
+pub const LLVMLinkOnceODRAutoHideLinkage: LLVMLinkage = 4;
+pub const LLVMWeakAnyLinkage: LLVMLinkage = 5;
+pub const LLVMWeakODRLinkage: LLVMLinkage = 6;
+pub const LLVMAppendingLinkage: LLVMLinkage = 7;
+pub const LLVMInternalLinkage: LLVMLinkage = 8;
+pub const LLVMPrivateLinkage: LLVMLinkage = 9;
+pub const LLVMDLLImportLinkage: LLVMLinkage = 10;
+pub const LLVMDLLExportLinkage: LLVMLinkage = 11;
+pub const LLVMExternalWeakLinkage: LLVMLinkage = 12;
+pub const LLVMGhostLinkage: LLVMLinkage = 13;
+pub const LLVMCommonLinkage: LLVMLinkage = 14;
+pub const LLVMLinkerPrivateLinkage: LLVMLinkage = 15;
+pub const LLVMLinkerPrivateWeakLinkage: LLVMLinkage = 16;
+
+pub const LLVMDefaultVisibility: LLVMVisibility = 0;
+pub const LLVMHiddenVisibility: LLVMVisibility = 1;
+pub const LLVMProtectedVisibility: LLVMVisibility = 2;
+
+pub const LLVMCodeGenLevelNone: LLVMCodeGenOptLevel = 0;
+pub const LLVMCodeGenLevelLess: LLVMCodeGenOptLevel = 1;
+pub const LLVMCodeGenLevelDefault: LLVMCodeGenOptLevel = 2;
+pub const LLVMCodeGenLevelAggressive: LLVMCodeGenOptLevel = 3;
+
+pub const LLVMRelocDefault: LLVMRelocMode = 0;
+pub const LLVMRelocStatic: LLVMRelocMode = 1;
+pub const LLVMRelocPIC: LLVMRelocMode = 2;
+pub const LLVMRelocDynamicNoPic: LLVMRelocMode = 3;
+pub const LLVMRelocROPI: LLVMRelocMode = 4;
+pub const LLVMRelocRWPI: LLVMRelocMode = 5;
+pub const LLVMRelocROPI_RWPI: LLVMRelocMode = 6;
+
+pub const LLVMCodeModelDefault: LLVMCodeModel = 0;
+pub const LLVMCodeModelJITDefault: LLVMCodeModel = 1;
+pub const LLVMCodeModelTiny: LLVMCodeModel = 2;
+pub const LLVMCodeModelSmall: LLVMCodeModel = 3;
+pub const LLVMCodeModelKernel: LLVMCodeModel = 4;
+pub const LLVMCodeModelMedium: LLVMCodeModel = 5;
+pub const LLVMCodeModelLarge: LLVMCodeModel = 6;
+
+pub const LLVMAssemblyFile: LLVMCodeGenFileType = 0;
+pub const LLVMObjectFile: LLVMCodeGenFileType = 1;

@@ -1,0 +1,13 @@
+[package]
+name = "llvm"
+description = "LLVM C API bindings for Zeen"
+authors = ["mealet <workjason34@gmail.com>"]
+version = "0.1.0"
+zeen = "^0.8.0"
+type = "lib/static"
+
+[build]
+output = "llvm"
+link = ["LLVM-22"]
+
+[dependencies]
