@@ -1,6 +1,8 @@
 use llvm.types;
 use std.c.types;
 
+pub use llvm.targetmachine;
+
 pub extern fn LLVMInitializeAArch64TargetInfo() void;
 pub extern fn LLVMInitializeAMDGPUTargetInfo() void;
 pub extern fn LLVMInitializeARMTargetInfo() void;
@@ -308,6 +310,13 @@ pub extern fn LLVMInitializeNativeTarget() LLVMBool {
   } else {
     return 1;
   }
+}
+
+pub extern fn LLVMInitializeNative() {
+  let _ = LLVMInitializeNativeTarget();
+  let _ = LLVMInitializeNativeAsmParser();
+  let _ = LLVMInitializeNativeAsmPrinter();
+  let _ = LLVMInitializeNativeDisassembler();
 }
 
 pub extern fn LLVMInitializeNativeAsmParser() LLVMBool {
